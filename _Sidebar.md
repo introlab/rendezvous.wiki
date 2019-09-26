@@ -1,6 +1,7 @@
 ![LOGO](https://github.com/introlab/rendezvous/blob/master/screenshots/logo.svg)  
 * [Home](https://github.com/introlab/rendezvous/wiki)
 * [WebRTC Server](https://github.com/introlab/rendezvous/wiki/WebRTC-Server)
-   * [Kurento Media Server](https://github.com/introlab/rendezvous/wiki/Install-Kurento-media-server-in-Docker)
+   * [Docker](https://github.com/introlab/rendezvous/wiki/Docker)
+   * [Kurento Media Server](https://github.com/introlab/rendezvous/wiki/Kurento-Media-Server)
 
 

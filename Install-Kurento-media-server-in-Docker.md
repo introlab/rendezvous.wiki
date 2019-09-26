@@ -3,7 +3,7 @@
 
 ## Docker
 
-### Step 1 Installing Docker
+### Step 1 - Installing Docker
 Add the GPG key for the official Docker repository :
 ```
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
@@ -58,6 +58,81 @@ Output should be something like :
       CPU: 1.137s
    CGroup: /system.slice/docker.service
            └─1927 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+```
+
+### Step 2 - Executing Docker Command Without Sudo
+Add your username to the docker group :
+```
+sudo usermod -aG docker ${USER}
+```
+
+Apply the new group membership :
+```
+su - ${USER}
+```
+
+Confirm that your user is now added to the docker group :
+```
+id -nG
+```
+
+Output should be something like :
+```
+joe sudo docker
+```
+
+### Step 3 - Run Docker Hello World (Optional)
+The a docker hello world :
+```
+docker run hello-world
+```
+
+Output should be something like :
+```
+...
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+...
+```
+
+## Kurento Media Server
+### Step 1 - Setup the Kurento Media Server in a Docker Container
+Start kurento media server. It will map port 8888 to the docker container for client exposure :
+```
+docker run -d --name kms -p 8888:8888 kurento/kurento-media-server:latest
+```
+
+Check that kurento media server is ready and listening : 
+```
+curl -i -N \
+    -H "Connection: Upgrade" \
+    -H "Upgrade: websocket" \
+    -H "Host: 127.0.0.1:8888" \
+    -H "Origin: 127.0.0.1" \
+    http://127.0.0.1:8888/kurento
+```
+
+Output should be something like :
+```
+HTTP/1.1 500 Internal Server Error
+Server: WebSocket++/0.7.0
+```
+
+### Step 2 - Start Kurento Media Server
+Start kurento media server container :
+```
+docker start kms
+```
+
+The server will take some time to be up and running. You can check it's status with :
+```
+docker ps -a
+```
+
+Output should be something like :
+```
+CONTAINER ID        IMAGE                                 COMMAND             CREATED             STATUS                      PORTS                    NAMES
+a0f0e381e4a1        kurento/kurento-media-server:latest   "/entrypoint.sh"    20 hours ago        Up 4 minutes (healthy)      0.0.0.0:8888->8888/tcp   kms
 ```
 
 ## References

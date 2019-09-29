@@ -24,7 +24,15 @@ make
 ```
 make dev
 ```
-The server will run at localhost:8080
+The server will run at localhost:8080.
+To run your own backend server follow the quick-install guide from their repo and execute 
+```
+export WEBPACK_DEV_SERVER_PROXY_TARGET=https://your-example-server.com
+```
+to change the backend URL. To switch back to their deployed backend, execute:
+```
+export WEBPACK_DEV_SERVER_PROXY_TARGET=https://beta.meet.jit.si
+```
 
 ## References
 - Jitsi Meet -> https://github.com/jitsi/jitsi-meet

@@ -5,5 +5,6 @@
    * [Kurento Media Server](https://github.com/introlab/rendezvous/wiki/Kurento-Media-Server)
    * [Jitsi Meet](https://github.com/introlab/rendezvous/wiki/Jitsi-Meet)
 * [Jetson Overclock](https://github.com/introlab/rendezvous/wiki/Jetson-Overclock-Automation)
+* [Install Qt5 from Git on the Jetson Tx2](https://github.com/introlab/rendezvous/wiki/Install-Qt5-from-Git-on-the-Jetson-Tx2)
 
 

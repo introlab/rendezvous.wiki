@@ -29,7 +29,7 @@ To run your own backend server follow the quick-install guide from their repo an
 ```
 export WEBPACK_DEV_SERVER_PROXY_TARGET=https://your-example-server.com
 ```
-to change the backend URL. To switch back to their deployed backend, execute:
+to change the backend URL. To switch back to their deployed backend, put this line at the end of ~/.bashrc file:
 ```
 export WEBPACK_DEV_SERVER_PROXY_TARGET=https://beta.meet.jit.si
 ```

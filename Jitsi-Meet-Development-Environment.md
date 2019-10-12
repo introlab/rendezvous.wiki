@@ -20,19 +20,36 @@ npm audit fix
 ```
 make
 ```
-## Execute server
+### Step 5 - Install nginx
 ```
-make dev
+sudo apt install -y nginx
+sudo systemctl start nginx.service
+sudo systemctl enable nginx.service
 ```
-The server will run at localhost:8080.
-To run your own backend server follow the quick-install guide from their repo and execute 
+
+### Step 6 - Install Jitsi
 ```
-export WEBPACK_DEV_SERVER_PROXY_TARGET=https://your-example-server.com
+cd
+wget -q0 - https://download.jitsi.org/jitsi-key.gpg.key | sudo apt-key add -
+sudo sh -c "echo 'deb https://download.jitsi.org stable/' > /etc/apt/sources.list.d/jitsi-stable.list"
+sudo apt update -y
+sudo apt install jitsi-meet
 ```
-to change the backend URL. To switch back to their deployed backend, put this line at the end of ~/.bashrc file:
+During the installation, when you are asked to prodive a hostname, put localhost. After that select generate a new self-signed certificate.
+
+### Step 7 - Tell Nginx to use your local changes
+Edit this file:
 ```
-export WEBPACK_DEV_SERVER_PROXY_TARGET=https://beta.meet.jit.si
+nano /etc/jitsi/meet/localhost-config.js
 ```
+Change the root path variable for the root of the cloned repo at step 1.
+
+### Step 8 - Reload Nginx
+```
+service nginx reload
+service nginx restart
+```
+Now hit https://localhost and you are supposed to see your local changes.
 
 ## References
 - Jitsi Meet -> https://github.com/jitsi/jitsi-meet

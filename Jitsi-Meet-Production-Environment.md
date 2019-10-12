@@ -49,3 +49,6 @@ During the installation, when you are asked to prodive a hostname, put your doma
 sudo /usr/share/jitsi-meet/scripts/install-letsencrypt-cert.sh
 ```
 During the process, input your domain email.
+
+### Step 7 - Custom changes
+If you made changes to jitsi-meet front-end, you will need to edit the config file in /etc/jitsi/meet or change the jitsi-meet folder for yours.

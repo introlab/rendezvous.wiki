@@ -1,0 +1,51 @@
+## Prerequisites
+- A linux vm (this procedure is tested on a DigitalOcean's vm)
+- Sudo user
+- A domain already associated to your vm, here it's gonna be jitsimeet.com
+
+## Installation
+### Step 1 - Setup hostname and fully qualified domain name (FQDN)
+```
+sudo hostnamectl set-hostname jitsimeet
+sudo sed -i 's/^127.0.1.1.*$127.0.1.1 jitsimeet.com jitsimeet/g' /etc/hosts
+hostname
+hostname -f
+```
+### Step 2 - Update System
+```
+sudo apt update
+sudo apt upgrade -y && sudo reboot
+```
+### Step 3 - Install Java 8
+```
+sudo apt install -y openjdk-8-jre-headless
+```
+Test java version:
+```
+java -version
+```
+Setup java home:
+```
+echo "JAVA_HOME=$(readlink -f /usr/bin/java | sed "s:bin/java::")" | sudo tee -a /etc/profile
+source /etc/profile
+```
+### Step 4 - Install Nginx web server
+```
+sudo apt install -y nginx
+sudo systemctl start nginx.service
+sudo systemctl enable nginx.service
+```
+### Step 5 - Install Jitsi Meet
+```
+cd
+wget -q0 - https://download.jitsi.org/jitsi-key.gpg.key | sudo apt-key add -
+sudo sh -c "echo 'deb https://download.jitsi.org stable/' > /etc/apt/sources.list.d/jitsi-stable.list"
+sudo apt update -y
+sudo apt install jitsi-meet
+```
+During the installation, when you are asked to prodive a hostname, put your domain name. After that select generate a new self-signed certificate (we are gonna generate a real certificate later).
+### Step 6 - Generate a certificate
+```
+sudo /usr/share/jitsi-meet/scripts/install-letsencrypt-cert.sh
+```
+During the process, input your domain email.

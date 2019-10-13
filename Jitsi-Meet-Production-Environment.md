@@ -29,13 +29,21 @@ Setup java home:
 echo "JAVA_HOME=$(readlink -f /usr/bin/java | sed "s:bin/java::")" | sudo tee -a /etc/profile
 source /etc/profile
 ```
-### Step 4 - Install Nginx web server
+### Step 4 - Open ports
+```
+sudo ufw allow http
+sudo ufw allow https
+sudo ufw allow in 10000:20000/udp
+sudo ufw enable
+```
+
+### Step 5 - Install Nginx web server
 ```
 sudo apt install -y nginx
 sudo systemctl start nginx.service
 sudo systemctl enable nginx.service
 ```
-### Step 5 - Install Jitsi Meet
+### Step 6 - Install Jitsi Meet
 ```
 cd
 wget -q0 - https://download.jitsi.org/jitsi-key.gpg.key | sudo apt-key add -
@@ -44,11 +52,11 @@ sudo apt update -y
 sudo apt install jitsi-meet
 ```
 During the installation, when you are asked to prodive a hostname, put your domain name. After that select generate a new self-signed certificate (we are gonna generate a real certificate later).
-### Step 6 - Generate a certificate
+### Step 7 - Generate a certificate
 ```
 sudo /usr/share/jitsi-meet/scripts/install-letsencrypt-cert.sh
 ```
 During the process, input your domain email.
 
-### Step 7 - Custom changes
+### Step 8 - Custom changes
 If you made changes to jitsi-meet front-end, you will need to edit the config file in /etc/jitsi/meet or change the jitsi-meet folder for yours.

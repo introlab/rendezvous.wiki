@@ -42,7 +42,7 @@ Edit this file:
 ```
 nano /etc/jitsi/meet/localhost-config.js
 ```
-Change the root path variable for the root of the cloned repo at step 1.
+Change configLocation to path of config.json file from root of the cloned repo at step 1.
 
 ### Step 8 - Reload Nginx
 ```

@@ -40,9 +40,9 @@ During the installation, when you are asked to prodive a hostname, put localhost
 ### Step 7 - Tell Nginx to use your local changes
 Edit this file:
 ```
-nano /etc/jitsi/meet/localhost-config.js
+nano /etc/nginx/sites-available/localhost.conf
 ```
-Change configLocation to path of config.json file from root of the cloned repo at step 1.
+Change root variable to path from root of the cloned repo at step 1.
 
 ### Step 8 - Reload Nginx
 ```

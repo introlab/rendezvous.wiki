@@ -60,3 +60,10 @@ During the process, input your domain email.
 
 ### Step 8 - Custom changes
 If you made changes to jitsi-meet front-end, you will need to edit the config file in /etc/jitsi/meet or change the jitsi-meet folder for yours.
+
+### Step 9 - Recording
+To activate the recording feature follow this readme https://github.com/jitsi/jibri and add 
+```
+consider_bosh_secure = true;
+```
+to the /etc/prosody/prosody.cfg.lua

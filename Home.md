@@ -1,1 +1,10 @@
 Welcome to the rendezvous wiki!
+
+![LOGO](https://github.com/introlab/rendezvous/blob/master/screenshots/logo.svg)  
+* [Home](https://github.com/introlab/rendezvous/wiki)
+* **Build and Run**
+  * [Jetson TX2](https://github.com/introlab/rendezvous/wiki/Build-and-Run-on-Jetson-TX2)
+  * [Ubuntu 18.04 Desktop](https://github.com/introlab/rendezvous/wiki/Build-and-Run-on-Ubuntu-18.04-Desktop)
+* **Jitsi Meet**
+  * [Development Environment](https://github.com/introlab/rendezvous/wiki/Jitsi-Meet-Development-Environment)
+  * [Production Environment](https://github.com/introlab/rendezvous/wiki/Jitsi-Meet-Production-Environment)

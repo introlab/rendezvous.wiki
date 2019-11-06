@@ -1,2 +1,0 @@
-- [Develoment environment](https://github.com/introlab/rendezvous/wiki/Jitsi-Meet-Development-Environment)
-- [Production environment](https://github.com/introlab/rendezvous/wiki/Jitsi-Meet-Production-Environment)

@@ -1,20 +1,18 @@
-# Jetson setup for the Rendezvous project.
-
-## Jetpack
+## 1 - Jetpack
 Download and install the SDK Manager for the JetPack 4.2.2 on your host: 
     https://developer.nvidia.com/embedded/jetpack-archive
 
 Follow the guide to configure the Jetson via the SDK Manager:
     https://docs.nvidia.com/sdk-manager/install-with-sdkm-jetson/index.html
 
-## Overclock
+## 2 - Overclock 
 
-1- Execute these commands:
+Execute these commands:
 
-    $ sudo cp overclock-jetson.sh /usr/bin/overclock-jetson.sh
-    $ sudo chmod +x /usr/bin/overclock-jetson.sh
+    sudo cp overclock-jetson.sh /usr/bin/overclock-jetson.sh
+    sudo chmod +x /usr/bin/overclock-jetson.sh
 
-2- Create a service file (overclock-jetson.service):
+Create a service file (overclock-jetson.service):
 
     [Unit]
     Description=Overclock jetson.
@@ -26,22 +24,22 @@ Follow the guide to configure the Jetson via the SDK Manager:
     [Install]
     WantedBy=default.target
 
-3- Execute these commands:
+Execute these commands:
 
-    $ sudo cp overclock-jetson.service /etc/systemd/system/overclock-jetson.service
-    $ sudo chmod 644 /etc/systemd/system/overclock-jetson.service
+    sudo cp overclock-jetson.service /etc/systemd/system/overclock-jetson.service
+    sudo chmod 644 /etc/systemd/system/overclock-jetson.service
 
-4- Test your service:
+Test your service:
 
-    $ sudo systemctl start overclock-jetson.service
-    $ sudo systemctl status overclock-jetson.service
+    sudo systemctl start overclock-jetson.service
+    sudo systemctl status overclock-jetson.service
 
-5- If everything is ok, deploy the service:
+If everything is ok, deploy the service:
 
-    $ sudo systemctl enable overclock-jetson.service
-    $ sudo reboot
+    sudo systemctl enable overclock-jetson.service
+    sudo reboot
 
-## Environnement
+## 3 - Environnement
 
 Create working directories
 
@@ -55,7 +53,7 @@ Get the repository
     cd ~/dev/workspace
     git clone https://github.com/introlab/rendezvous.git
 
-## Qt
+## 4 - Qt
 
 ### Requirements
 Install platform plugin dependencies
@@ -116,13 +114,13 @@ Create and install Qt (~2-3 hours)
     make -j6
     make install
 
-## Pulse Audio
+## 5 - Pulse Audio
 
 Install the following dependencies:
 
     sudo apt-get install libpulse-dev   
 
-## ODAS
+## 6 - ODAS
 
 Install the following dependencies:
 
@@ -138,28 +136,14 @@ Build Odas:
     cmake ../
     make
 
-## Yolov3
-
-Compile darknet library:
-
-    $ chmod +x scripts/darknet_setup.sh
-    $ ./scripts/darknet_setup.sh
-
-> Note: To compile without CUDA use -CPU
-
-    $ ./scripts/darknet_setup.sh -CPU
-
-> Note: To compile to a specific path
-
-    $ ./scripts/darknet_setup.sh /my/path
+## 7 - Yolov3
 
 Download the neural network model and data:
 
     chmod +x scripts/yolo_setup.sh
     ./scripts/yolo_setup.sh
 
-
-## V4l2loopback
+## 8 - V4l2loopback
 
 Installation
 
@@ -176,17 +160,6 @@ To remove a v4l2loopback device:
 Automate v4l2loopback device creation:
 
     sudo ./scripts/StenoCam/automation.sh
-
-## libv4l2cpp
-
-Compile libv4l2cpp library:
-
-    $ chmod +x scripts/libv4l2cpp_setup.sh
-    $ ./scripts/libv4l2cpp_setup.sh
-
-> Note: To compile to a specific path
-
-    $ ./scripts/libv4l2cpp_setup.sh /my/path
 
 ## Note
 

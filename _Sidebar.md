@@ -6,5 +6,8 @@
 * **Jitsi Meet**
   * [Development Environment](https://github.com/introlab/rendezvous/wiki/Jitsi-Meet-Development-Environment)
   * [Production Environment](https://github.com/introlab/rendezvous/wiki/Jitsi-Meet-Production-Environment)
+* **Static Libraries**
+  * [Darknet](https://github.com/introlab/rendezvous/wiki/Darknet)
+  * [v4l2](https://github.com/introlab/rendezvous/wiki/V4L2)
 
 

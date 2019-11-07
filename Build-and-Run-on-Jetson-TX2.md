@@ -43,7 +43,7 @@ If everything is ok, deploy the service:
 
     git clone https://github.com/introlab/rendezvous.git
 
-## 4 - Qt
+## 4 - Qt 5.12.5
 
 ### Requirements
 Install platform plugin dependencies

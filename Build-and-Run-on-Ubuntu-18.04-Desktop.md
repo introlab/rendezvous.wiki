@@ -91,9 +91,7 @@ In `Kits`, make sure the default kit has the following :
 
 ### Project Configuration
 
-Open `steno.pro` project via `File/Open File or Project...` (You can find the `steno.pro` file in the `steno` folder).
-
-Make sure something like `Desktop Qt 5.12.5 GCC 64 bit` is selected, then click `Configure Project`.
+Open `steno.pro` project via `File/Open File or Project...` (You can find the `steno.pro` file in the `steno` folder). Make sure something like `Desktop Qt 5.12.5 GCC 64 bit` is selected, then click `Configure Project`.
 
 ### Shadow Build
 

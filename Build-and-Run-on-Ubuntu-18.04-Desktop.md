@@ -66,15 +66,15 @@ Automate v4l2loopback device creation at boot
     chmod +x ./scripts/StenoCam/automation.sh
     sudo ./scripts/StenoCam/automation.sh
 
-> NOTE : To remove a v4l2loopback device
-
-    sudo rmmod v4l2loopback
-
 To make sure the created service is running, reboot then check status
 
     service stenocam status
 
 > NOTE : If the service is not running, it's probably because secure boot was not disabled
+
+> NOTE : To remove a v4l2loopback device
+
+    sudo rmmod v4l2loopback
 
 ## 5 - Build and Run
 

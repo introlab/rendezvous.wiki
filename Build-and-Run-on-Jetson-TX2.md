@@ -39,18 +39,8 @@ If everything is ok, deploy the service:
     sudo systemctl enable overclock-jetson.service
     sudo reboot
 
-## 3 - Environnement
+## 3 - Get the repository
 
-Create working directories
-
-    cd ~
-    mkdir dev
-    mkdir dev/workspace
-    mkdir dev/lib
-
-Get the repository
-
-    cd ~/dev/workspace
     git clone https://github.com/introlab/rendezvous.git
 
 ## 4 - Qt
@@ -68,7 +58,8 @@ Install platform plugin dependencies
                          libxcb1-dev \
                          libx11-xcb-dev \
                          libxcb-glx0-dev \
-                         libxkbcommon-x11-dev
+                         libxkbcommon-x11-dev \
+                         libgl1-mesa-dev
 
 Install multimedia dependencies
 
@@ -114,58 +105,49 @@ Create and install Qt (~2-3 hours)
     make -j6
     make install
 
-## 5 - Pulse Audio
+## 4 - Dependencies
+IMPORTANT : Make sure you are at the root of the repository for whole section
 
-Install the following dependencies:
+### CMake and GCC
 
-    sudo apt-get install libpulse-dev   
+    sudo apt-get install cmake build-essential
 
-## 6 - ODAS
+### FFmpeg and Pulse Audio
 
-Install the following dependencies:
+    sudo apt-get install ffmpeg libpulse-dev
+ 
+### ODAS
 
     sudo apt-get install libfftw3-dev libconfig-dev libasound2-dev
+    chmod +x scripts/odas_setup.sh
+    ./scripts/odas_setup.sh
 
-Build Odas:
-
-    cd ~/dev/lib
-    git clone https://github.com/introlab/odas.git
-    cd odas
-    mkdir build
-    cd build
-    cmake ../
-    make
-
-## 7 - Yolov3
-
-Download the neural network model and data:
+### Yolov3
 
     chmod +x scripts/yolo_setup.sh
     ./scripts/yolo_setup.sh
 
-## 8 - V4l2loopback
+### V4l2loopback
 
-Installation
+Make sure secure boot is disabled. You can disable secure boot in the system BIOS.
 
-    sudo apt-get install v4l2loopback-dkms -y
+    sudo apt-get install v4l2loopback-dkms
 
-To create a v4l2loopback device:
-    
-    sudo modprobe v4l2loopback
+Automate v4l2loopback device creation at boot
 
-To remove a v4l2loopback device:
-    
-    sudo rmmod v4l2loopback
-
-Automate v4l2loopback device creation:
-
+    chmod +x ./scripts/StenoCam/stenocam-creation.sh
+    chmod +x ./scripts/StenoCam/automation.sh
     sudo ./scripts/StenoCam/automation.sh
 
-## Note
+To make sure the created service is running, reboot then check status
 
-If you are missing some audio/video codecs, try the following command:
+    service stenocam status
 
-    $ sudo apt-get install ubuntu-restricted-extras
+> NOTE : If the service is not running, it's probably because secure boot was not disabled
+
+> NOTE : To remove a v4l2loopback device
+
+    sudo rmmod v4l2loopback
 
 ## References  
 

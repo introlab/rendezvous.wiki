@@ -1,6 +1,4 @@
-# Transcription API
-
-this is the transcription api for the steno project. It communicates with Google's servers to achieve speech-to-text transcription.
+This is the transcription api for the steno project. It communicates with Google's servers to achieve speech-to-text transcription.
 
 ## Installation:
 

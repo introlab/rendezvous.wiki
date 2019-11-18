@@ -52,3 +52,17 @@ Verify the client's certificate is all right:
     $ openssl verify -CAfile ca-crt.pem client.crt
 
 Hit https://localhost:3000 on your browser and accept the certificate.
+
+## Deployment:
+
+1- Clone the repo on your server.
+
+2- You can delete all files and folder except the transcription_api folder.
+
+3- Edit the production .env file with the right settings. Based on .envTemplate file.
+
+4- Finally you can use the transcription_api/scripts/deploy.sh script as exemple to deploy the server or do your own thing.
+
+
+
+

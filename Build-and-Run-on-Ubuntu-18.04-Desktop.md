@@ -101,3 +101,9 @@ Go to `Projects`, and make sure to uncheck `Shadow build` for every build config
 Launch `Run qmake`, then `Build` and finally `Run`.
 
 > NOTE : You can find the command that qtcreator launchs to build and run from `Projects/Build Steps`
+
+## 6 - Notes
+
+### Speech-to-text transcription feature
+
+To use this feature ask a dev for a client certificate.

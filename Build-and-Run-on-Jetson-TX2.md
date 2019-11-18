@@ -153,3 +153,9 @@ To make sure the created service is running, reboot then check status
 
 - https://doc.qt.io/qt-5/linux-building.html
 - https://doc.qt.io/qt-5/linux-requirements.html
+
+## 5 - Notes
+
+### Speech-to-text transcription feature
+
+To use this feature ask a dev for a client certificate.

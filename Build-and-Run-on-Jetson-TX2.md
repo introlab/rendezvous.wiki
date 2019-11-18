@@ -158,4 +158,4 @@ To make sure the created service is running, reboot then check status
 
 ### Speech-to-text transcription feature
 
-To use this feature ask a dev for a client certificate.
+To use this feature with the deployed API, ask a dev for a client certificate. Or run your own instance locally.

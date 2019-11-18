@@ -63,6 +63,8 @@ Hit https://localhost:3000 on your browser and accept the certificate.
 
 4- Finally you can use the transcription_api/scripts/deploy.sh script as exemple to deploy the server or do your own thing.
 
+5- We deployed it on the same server then jitsi-meet so we used Nginx as reverse proxy. You can see an exemple of config file in transcription_api/scripts. If you want this setup, we suggest to install jitsi-meet first and then install the speech-to-text api.
+
 
 
 

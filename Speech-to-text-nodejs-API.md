@@ -51,7 +51,7 @@ Verify the client's certificate is all right:
 
     $ openssl verify -CAfile ca-crt.pem client.crt
 
-Hit https://localhost:3000 on your browser and accept the certificate.
+Finally put the client certificate and key in this folder : rendezvous/steno/ssl. If you want to put somewhere else, you'll need to change to path to these files in the transcriptionConfig section of the steno.conf file.
 
 ## Deployment:
 

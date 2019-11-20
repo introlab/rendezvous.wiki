@@ -107,19 +107,49 @@ On the target :
           cd v4l2loopback/
           make && sudo make install
           sudo depmod -a
+          cd ..
 
         Automate v4l2loopback device creation at boot
 
-            chmod +x ./scripts/StenoCam/stenocam-creation.sh
-            chmod +x ./scripts/StenoCam/automation.sh
-            sudo ./scripts/StenoCam/automation.sh
+          chmod +x ./scripts/StenoCam/stenocam-creation.sh
+          chmod +x ./scripts/StenoCam/automation.sh
+          sudo ./scripts/StenoCam/automation.sh
 
         To make sure the created service is running, reboot then check status
 
-            service stenocam status
-
-        > NOTE : If the service is not running, it's probably because secure boot was not disabled
+          service stenocam status
 
         > NOTE : To remove a v4l2loopback device
 
-            sudo rmmod v4l2loopback
+           sudo rmmod v4l2loopback
+
+### Cross-Compile Qt Library
+
+On the target :
+
+1. Setup GLES
+
+       mkdir /home/nvidia/GLES
+       cd /home/nvidia/GLES
+       apt-get download libgles2-mesa-dev
+       ar x libgles2*.deb
+       tar -xvf data.tar.xz
+       cd /home/nvidia/GLES/usr/include
+       sudo cp -r GLES2 GLES3 /usr/include
+
+2. Setup EGL
+       
+       mkdir /home/nvidia/EGL
+       cd /home/nvidia/EGL
+       apt-get download libegl1-mesa-dev
+       ar x libegl1*.deb
+       tar -xvf data.tar.xz
+       cd /home/nvidia/EGL/usr/include
+       sudo cp -r EGL KHR /usr/include
+
+3. Perpare Qt directory
+
+       mkdir /usr/local/qt5
+       sudo chown nvidia /usr/local/qt5
+
+On the host :

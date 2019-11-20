@@ -62,7 +62,7 @@ On the host :
 
 On the target :
 
-1. Get the repository in **/home/nvidia/**
+1. Get the repository
 
        cd /home/nvidia
        git clone https://github.com/introlab/rendezvous.git
@@ -100,3 +100,26 @@ On the target :
 
           chmod +x scripts/yolo_setup.sh
           ./scripts/yolo_setup.sh
+
+    - V4l2loopback
+
+          git clone https://github.com/umlaeute/v4l2loopback.git
+          cd v4l2loopback/
+          make && sudo make install
+          sudo depmod -a
+
+        Automate v4l2loopback device creation at boot
+
+            chmod +x ./scripts/StenoCam/stenocam-creation.sh
+            chmod +x ./scripts/StenoCam/automation.sh
+            sudo ./scripts/StenoCam/automation.sh
+
+        To make sure the created service is running, reboot then check status
+
+            service stenocam status
+
+        > NOTE : If the service is not running, it's probably because secure boot was not disabled
+
+        > NOTE : To remove a v4l2loopback device
+
+            sudo rmmod v4l2loopback

@@ -66,7 +66,7 @@ On the target :
 
        cd /home/nvidia
        git clone https://github.com/introlab/rendezvous.git
-       cd rendezvous
+       cd rendezvous/
 
 2. Install required libraries, headers and services
 

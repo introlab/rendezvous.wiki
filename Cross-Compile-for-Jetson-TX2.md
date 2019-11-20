@@ -5,10 +5,12 @@
 
 ## Acknowledgement
 
-This procedure was validated with : 
-* Host Ubuntu 18.04 
-* Target :  Jetson TX2
-* Jetpack : 4.2.2
+Tested with following versions
+* Host : Ubuntu 18.04 
+* Target : Jetson TX2
+* Jetpack 4.2.2
+* Qt 5.12.5
+* GCC Linaro 7.4.1 x86_64 aarch64 linux-gnu
 
 ## Installing the Jetpack on the Jetson TX2
 
@@ -58,98 +60,172 @@ On the host :
 15. Wait for installation to complete, then select **Finish and exit**
 ![](https://github.com/introlab/rendezvous/blob/master/screenshots/sdk_manager_6.png)
 
-## Install Dependencies on the Jetson TX2
+## Dependencies
+
+On the target :
+
+- Qt
+
+      sudo apt-get install '.*libxcb.*' libxrender-dev libxi-dev libfontconfig1-dev libudev-dev libxkbcommon-dev
+
+- SSL
+
+      sudo apt-get install libssl-dev
+
+- GStreamer
+
+      sudo apt-get install libgstreamer1.0-0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav gstreamer1.0-doc gstreamer1.0-tools gstreamer1.0-x gstreamer1.0-alsa gstreamer1.0-gl gstreamer1.0-gtk3 gstreamer1.0-qt5 gstreamer1.0-pulseaudio
+
+- CMake and GCC
+
+      sudo apt-get install cmake build-essential
+
+- FFmpeg and Pulse Audio
+
+      sudo apt-get install ffmpeg libpulse-dev
+
+- ODAS
+
+      sudo apt-get install libfftw3-dev libconfig-dev libasound2-dev
+
+- GLES
+
+      mkdir $HOME/GLES
+      cd $HOME/GLES
+      apt-get download libgles2-mesa-dev
+      ar x libgles2*.deb
+      tar -xvf data.tar.xz
+      cd $HOME/GLES/usr/include
+      sudo cp -r GLES2 GLES3 /usr/include
+
+- EGL
+      
+      mkdir $HOME/EGL
+      cd $HOME/EGL
+      apt-get download libegl1-mesa-dev
+      ar x libegl1*.deb
+      tar -xvf data.tar.xz
+      cd /$HOME/EGL/usr/include
+      sudo cp -r EGL /usr/include
+
+On the host : 
+
+      sudo apt install libgl1-mesa-dev qtcreator
+
+## Compile Qt
+
+On the target :
+
+1. Perpare Qt directory
+
+       sudo mkdir /usr/local/qt5
+       sudo chown nvidia /usr/local/qt5
+
+On the host :
+
+2. Prepare working folder
+
+       sudo mkdir /opt/tx2
+    
+3. Copy some parts of target root file system(rootfs)
+
+       sudo mkdir /opt/tx2/rootfs
+       cd /opt/tx2/rootfs
+
+       sudo rsync -avz -e ssh nvidia@tx2_ip:/lib/aarch64-linux-gnu lib
+       sudo rsync -avz -e ssh nvidia@tx2_ip:/usr/include usr
+       sudo rsync -avz -e ssh nvidia@tx2_ip:/usr/lib usr
+       sudo rsync -avz -e ssh nvidia@tx2_ip:/usr/lib/aarch64-linux-gnu usr
+
+4. Fix symbolic links contained in the rootfs folder
+
+       cd /opt/tx2/rootfs
+       git clone https://github.com/alpqr/fixsymlinks_tx1
+       cd fixsymlinks_tx1/
+       chmod +x ./fixsymlinks.sh
+       sudo ./fixsymlinks.sh /opt/tx2/rootfs
+
+5. Download linaro toolchain [7.4.1](https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/runtime-gcc-linaro-7.4.1-2019.02-aarch64-linux-gnu.tar.xz), move the downloaded archive and unpack
+
+       mv $HOME/Downloads/gcc-linaro-7.4.1-2019.02-x86_64_aarch64-linux-gnu.tar.xz /opt/tx2
+       cd /opt/tx2
+       tar -xvf gcc-linaro-7.4.1-2019.02-x86_64_aarch64-linux-gnu.tar.xz
+
+6. Download qt-everywhere [5.12.5](https://download.qt.io/archive/qt/5.12/5.12.5/single/qt-everywhere-src-5.12.5.tar.xz), move the downloaded archive and unpack
+
+       mv $HOME/Downloads/qt-everywhere-src-5.12.5.tar.xz /opt/tx2
+       cd /opt/tx2
+       sudo tar xvf qt-everywhere-src-5.12.5.tar.xz      
+
+7. Comment out the line 29, in file **/opt/tx2/qt-everywhere-src-5.12.5/qtbase/mkspecs/devices/linux-jetson-tx1-g++/qmake.conf**
+
+       include(../common/linux_device_pre.conf)
+      
+       QMAKE_INCDIR_POST += \
+       #    $$[QT_SYSROOT]/usr/include \
+       $$[QT_SYSROOT]/usr/include/aarch64-linux-gnu
+      
+       QMAKE_LIBDIR_POST += \
+
+8. Configure the build
+
+         cd /opt/tx2/qt-everywhere-src-5.12.5
+
+         ./configure -shared -c++std c++14 \
+         -opensource -release --confirm-license -no-pkg-config \
+         -device linux-jetson-tx1-g++ \
+         -device-option CROSS_COMPILE=/opt/tx2/gcc-linaro-7.4.1-2019.02-x86_64_aarch64-linux-gnu/bin/aarch64-linux-gnu- \
+         -sysroot /opt/tx2/rootfs \
+         -nomake examples -nomake tests \
+         -prefix /usr/local/qt5 \
+         -extprefix /opt/tx2/qt5 \
+         -hostprefix /opt/tx2/qt5-host \
+         -skip webview -skip qtwebengine
+
+9. Build
+
+         cd /opt/tx2/qt-everywhere-src-5.12.5
+         sudo make -j8
+         sudo make install
+
+## Compile the Project
 
 On the target :
 
 1. Get the repository
 
-       cd /home/nvidia
+       cd $HOME/
        git clone https://github.com/introlab/rendezvous.git
        cd rendezvous/
 
-2. Install required libraries, headers and services
+2. Setup ODAS
 
-    - Qt
+       chmod +x scripts/odas_setup.sh
+       ./scripts/odas_setup.sh
 
-          sudo apt-get install '.*libxcb.*' libxrender-dev libxi-dev libfontconfig1-dev libudev-dev libxkbcommon-dev
+3. Setup Yolov3
 
-    - SSL
+       chmod +x scripts/yolo_setup.sh
+       ./scripts/yolo_setup.sh
 
-          sudo apt-get install libssl-dev
+4. Setup V4l2loopback
 
-    - GStreamer
+       git clone https://github.com/umlaeute/v4l2loopback.git
+       cd v4l2loopback/
+       make && sudo make install
+       sudo depmod -a
+       cd ..
 
-          sudo apt-get install libgstreamer1.0-0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav gstreamer1.0-doc gstreamer1.0-tools gstreamer1.0-x gstreamer1.0-alsa gstreamer1.0-gl gstreamer1.0-gtk3 gstreamer1.0-qt5 gstreamer1.0-pulseaudio
+    Automate v4l2loopback device creation at boot
 
-    - CMake and GCC
+       chmod +x ./scripts/StenoCam/stenocam-creation.sh
+       chmod +x ./scripts/StenoCam/automation.sh
+       sudo ./scripts/StenoCam/automation.sh
 
-          sudo apt-get install cmake build-essential
+    To make sure the created service is running, reboot then check status
 
-    - FFmpeg and Pulse Audio
+       service stenocam status
 
-          sudo apt-get install ffmpeg libpulse-dev
+    > NOTE : To remove a v4l2loopback device
 
-    - ODAS
-
-          sudo apt-get install libfftw3-dev libconfig-dev libasound2-dev
-          chmod +x scripts/odas_setup.sh
-          ./scripts/odas_setup.sh
-
-    - Yolov3
-
-          chmod +x scripts/yolo_setup.sh
-          ./scripts/yolo_setup.sh
-
-    - V4l2loopback
-
-          git clone https://github.com/umlaeute/v4l2loopback.git
-          cd v4l2loopback/
-          make && sudo make install
-          sudo depmod -a
-          cd ..
-
-        Automate v4l2loopback device creation at boot
-
-          chmod +x ./scripts/StenoCam/stenocam-creation.sh
-          chmod +x ./scripts/StenoCam/automation.sh
-          sudo ./scripts/StenoCam/automation.sh
-
-        To make sure the created service is running, reboot then check status
-
-          service stenocam status
-
-        > NOTE : To remove a v4l2loopback device
-
-           sudo rmmod v4l2loopback
-
-### Cross-Compile Qt Library
-
-On the target :
-
-1. Setup GLES
-
-       mkdir /home/nvidia/GLES
-       cd /home/nvidia/GLES
-       apt-get download libgles2-mesa-dev
-       ar x libgles2*.deb
-       tar -xvf data.tar.xz
-       cd /home/nvidia/GLES/usr/include
-       sudo cp -r GLES2 GLES3 /usr/include
-
-2. Setup EGL
-       
-       mkdir /home/nvidia/EGL
-       cd /home/nvidia/EGL
-       apt-get download libegl1-mesa-dev
-       ar x libegl1*.deb
-       tar -xvf data.tar.xz
-       cd /home/nvidia/EGL/usr/include
-       sudo cp -r EGL KHR /usr/include
-
-3. Perpare Qt directory
-
-       mkdir /usr/local/qt5
-       sudo chown nvidia /usr/local/qt5
-
-On the host :
+       sudo rmmod v4l2loopback

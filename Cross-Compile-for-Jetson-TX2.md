@@ -12,7 +12,7 @@ Tested with following versions
 * Qt 5.12.5
 * GCC Linaro 7.4.1 x86_64 aarch64 linux-gnu
 
-## Installing the Jetpack on the Jetson TX2
+## Installing Jetpack on the Jetson TX2
 
 On the host:
 1. Download [SDX Manager for Jetpack 4.2.2](https://developer.nvidia.com/embedded/jetpack-archive)
@@ -60,7 +60,7 @@ On the host :
 15. Wait for installation to complete, then select **Finish and exit**
 ![](https://github.com/introlab/rendezvous/blob/master/screenshots/sdk_manager_6.png)
 
-## Dependencies
+## Install Dependencies
 
 On the target :
 
@@ -110,7 +110,7 @@ On the target :
 
 On the host : 
 
-      sudo apt install libgl1-mesa-dev qtcreator
+    sudo apt install libgl1-mesa-dev qtcreator
 
 ## Compile Qt
 
@@ -132,10 +132,17 @@ On the host :
        sudo mkdir /opt/tx2/rootfs
        cd /opt/tx2/rootfs
 
-       sudo rsync -avz -e ssh nvidia@tx2_ip:/lib/aarch64-linux-gnu lib
-       sudo rsync -avz -e ssh nvidia@tx2_ip:/usr/include usr
-       sudo rsync -avz -e ssh nvidia@tx2_ip:/usr/lib usr
-       sudo rsync -avz -e ssh nvidia@tx2_ip:/usr/lib/aarch64-linux-gnu usr
+       sudo rsync -avz -e ssh nvidia@target_ip:/lib/aarch64-linux-gnu lib
+       sudo rsync -avz -e ssh nvidia@target_ip:/usr/include usr
+       sudo rsync -avz -e ssh nvidia@target_ip:/usr/lib usr
+       sudo rsync -avz -e ssh nvidia@target_ip:/usr/lib/aarch64-linux-gnu usr
+       
+       cd /opt/tx2/rootfs/usr
+       sudo mkdir -p local/cuda-10.0/include/
+       sudo mkdir -p local/cuda-10.0/lib64/
+       sudo rsync -avz -e ssh nvidia@target_ip:/local/cuda-10.0/include/ local/cuda-10.0/include/
+       sudo rsync -avz -e ssh nvidia@target_ip:/local/cuda-10.0/lib64/ local/cuda-10.0/lib64/
+
 
 4. Fix symbolic links contained in the rootfs folder
 
@@ -151,13 +158,13 @@ On the host :
        cd /opt/tx2
        tar -xvf gcc-linaro-7.4.1-2019.02-x86_64_aarch64-linux-gnu.tar.xz
 
-6. Download qt-everywhere [5.12.5](https://download.qt.io/archive/qt/5.12/5.12.5/single/qt-everywhere-src-5.12.5.tar.xz), move the downloaded archive and unpack
+6. Download qt-everywhere [5.12.6](https://download.qt.io/archive/qt/5.12/5.12.6/single/qt-everywhere-src-5.12.6.tar.xz), move the downloaded archive and unpack
 
-       mv $HOME/Downloads/qt-everywhere-src-5.12.5.tar.xz /opt/tx2
+       mv $HOME/Downloads/qt-everywhere-src-5.12.6.tar.xz /opt/tx2
        cd /opt/tx2
-       sudo tar xvf qt-everywhere-src-5.12.5.tar.xz      
+       sudo tar xvf qt-everywhere-src-5.12.6.tar.xz      
 
-7. Comment out the line 29, in file **/opt/tx2/qt-everywhere-src-5.12.5/qtbase/mkspecs/devices/linux-jetson-tx1-g++/qmake.conf**
+7. Comment out the line 29, in file **/opt/tx2/qt-everywhere-src-5.12.6/qtbase/mkspecs/devices/linux-jetson-tx1-g++/qmake.conf**
 
        include(../common/linux_device_pre.conf)
       
@@ -169,7 +176,7 @@ On the host :
 
 8. Configure the build
 
-         cd /opt/tx2/qt-everywhere-src-5.12.5
+         cd /opt/tx2/qt-everywhere-src-5.12.6
 
          ./configure -shared -c++std c++14 \
          -opensource -release --confirm-license -no-pkg-config \
@@ -184,9 +191,22 @@ On the host :
 
 9. Build
 
-         cd /opt/tx2/qt-everywhere-src-5.12.5
+         cd /opt/tx2/qt-everywhere-src-5.12.6
          sudo make -j8
          sudo make install
+
+10. Copy Qt library to target
+
+         cd /opt/tx2/
+         scp -r qt5 nvidia@target_ip:/usr/local
+
+## Setup Cross-Compiling Kit on QtCreator
+
+1. Go to **Kit** via **Tools/Options...**
+
+2. In **QtVersions** tab, select **Add...** and find qmake executable in **/opt/tx2/qt5-host/bin/qmake**
+
+      
 
 ## Compile the Project
 

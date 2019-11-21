@@ -249,3 +249,7 @@ On the target :
     > NOTE : To remove a v4l2loopback device
 
        sudo rmmod v4l2loopback
+
+
+## References
+- http://gaiger-programming.blogspot.com/2019/07/cross-compile-qt-libraries-for-nvidia.html

@@ -1,5 +1,5 @@
 ## Introduction
-This wiki page explains how to install Jetpack 4.2.2 for Jetson TX2 with a remote host on Ubuntu 18.04 using Nvidia SDK Manager.
+This wiki page explains how to install NVIDIA Jetpack 4.2.2 SDK for Jetson TX2 with a remote host on Ubuntu 18.04 using NVIDIA SDK Manager.
 
 ## Procedure
 
@@ -8,7 +8,7 @@ This wiki page explains how to install Jetpack 4.2.2 for Jetson TX2 with a remot
 
 2. Install the SDX Manager
 
-3. Open the SDX Manager and login with your Nvidia account
+3. Open the SDX Manager and login with your NVIDIA account
 ![](https://github.com/introlab/rendezvous/blob/master/screenshots/sdk_manager_1.png)
 
 4. Change **Target Hardware** to **Jetson TX2** then select **Continue**
@@ -51,4 +51,4 @@ This wiki page explains how to install Jetpack 4.2.2 for Jetson TX2 with a remot
 
 ## References 
 - Jetpack : https://developer.nvidia.com/embedded/jetpack
-- Installation with Nvidia SDX Manager : https://docs.nvidia.com/sdk-manager/install-with-sdkm-jetson/index.html
+- Installation with NVIDIA SDX Manager : https://docs.nvidia.com/sdk-manager/install-with-sdkm-jetson/index.html

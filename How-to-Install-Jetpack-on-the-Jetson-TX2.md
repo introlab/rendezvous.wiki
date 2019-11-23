@@ -49,6 +49,6 @@ This wiki page explains how to install Jetpack 4.2.2 for Jetson TX2 with a remot
 
 16. Jetson OS and Jetpack components are now installed, and the target is ready for usage.
 
-## Reference 
+## References 
 - Jetpack : https://developer.nvidia.com/embedded/jetpack
 - Installation with Nvidia SDX Manager : https://docs.nvidia.com/sdk-manager/install-with-sdkm-jetson/index.html

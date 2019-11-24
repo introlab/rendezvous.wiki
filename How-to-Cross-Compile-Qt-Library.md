@@ -2,6 +2,9 @@
 This wiki page explains how to configure the host computer so it can compile the Steno application that will later run on the Jetson TX2. In other words, here's how to setup the cross-compiling environnement on the host computer.
 
 ## Prerequisits
+The target must have the NVIDIA Jetpack SDK installed. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Install-NVIDIA-JetPack-SDK-on-the-Jetson-TX2) page.
+
+The target must be configured. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Configure-the-Jetson-TX2) page.
 
 To make the building environnement easier to use and understand, it's suggested to create a working directory in the home folder of host computer.
 

@@ -57,12 +57,10 @@ Launch the setup script
 
 ### V4l2loopback
 
-1. Get the repositoty and install
+1. Launch the setup script
 
-       git clone https://github.com/umlaeute/v4l2loopback.git $HOME/v4l2loopback
-       cd $HOME/v4l2loopback
-       make && sudo make install
-       sudo depmod -a
+       cd $HOME/rendezvous
+       sudo ./scripts/v4l2_loopback_setup.sh
 
 2. Automate v4l2loopback device creation at boot
 

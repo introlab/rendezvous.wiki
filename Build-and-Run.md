@@ -3,7 +3,7 @@ This wiki page explains how to build and run the Steno application from scratch.
 
 ## Procedure
 1. Install NVIDIA Jetpack SDK on the target. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Install-NVIDIA-JetPack-SDK-on-the-Jetson-TX2) page.
-2. TODO : Setup the target
+2. Configure the target. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Configure-the-Jetson-TX2) page.
 3. Cross-compile the Qt library on the host computer for the target. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-Qt-Library) page.
 4. TODO : Configure QtCreator on host computer to cross compile Steno application for target
 5. TODO : How to deploy app on target

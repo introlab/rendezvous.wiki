@@ -70,7 +70,7 @@ Launch the setup script
 
 3. Reboot and make sure the service is running afterwards
 
-    service stenocam status
+       service stenocam status
 
 > NOTE : To remove a v4l2loopback device
 

@@ -1,5 +1,5 @@
 ## Introduction
-This wiki page explains how to build and run the Steno application from scratch. The target is the Jetson TX2, and the host computer is Ubuntu 18.04.
+This wiki page explains how to setup the development environment in order to cross-compile the Steno application from scratch. The target is the Jetson TX2, and the host computer is Ubuntu 18.04.
 
 ## Procedure
 1. Install NVIDIA Jetpack SDK on the target. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Install-NVIDIA-JetPack-SDK-on-the-Jetson-TX2) page.

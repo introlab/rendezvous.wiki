@@ -26,6 +26,7 @@ Clone the git repository. It contains useful scripts to make target setup easier
 ### Overclock
 1. Launch script to automate the overclock at boot time
 
+       chmod +x $HOME/rendezvous/scripts/overclock-jetson/deploy-overclock-jetson.sh
        sudo $HOME/rendezvous/scripts/overclock-jetson/deploy-overclock-jetson.sh
 
 2. Start and test the service

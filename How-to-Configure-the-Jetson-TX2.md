@@ -64,9 +64,9 @@ Launch the setup script
 
 2. Automate v4l2loopback device creation at boot
 
-       chmod +x $HOME/rendezvous/scripts/StenoCam/stenocam-creation.sh
-       chmod +x $HOME/rendezvous/scripts/StenoCam/automation.sh
-       sudo $HOME/rendezvous/scripts/StenoCam/automation.sh
+       chmod +x ./scripts/StenoCam/stenocam-creation.sh
+       chmod +x ./scripts/StenoCam/automation.sh
+       sudo ./scripts/StenoCam/automation.sh
 
 3. Reboot and make sure the service is running afterwards
 

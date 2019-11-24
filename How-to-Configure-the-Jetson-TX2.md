@@ -26,8 +26,9 @@ Clone the git repository. It contains useful scripts to make target setup easier
 ### Overclock
 1. Launch script to automate the overclock at boot time
 
-       chmod +x $HOME/rendezvous/scripts/overclock-jetson/deploy-overclock-jetson.sh
-       sudo $HOME/rendezvous/scripts/overclock-jetson/deploy-overclock-jetson.sh
+       cd $HOME/rendezvous
+       chmod +x ./scripts/overclock-jetson/deploy-overclock-jetson.sh
+       sudo ./scripts/overclock-jetson/deploy-overclock-jetson.sh
 
 2. Start and test the service
 
@@ -42,15 +43,17 @@ Clone the git repository. It contains useful scripts to make target setup easier
 
 Launch the setup script
 
-    chmod +x $HOME/rendezvous/scripts/odas_setup.sh
+    cd $HOME/rendezvous
+    chmod +x ./scripts/odas_setup.sh
     ./scripts/odas_setup.sh
 
 ### Yolov3
 
 Launch the setup script
 
-    chmod +x $HOME/rendezvous/scripts/yolo_setup.sh
-    $HOME/rendezvous//scripts/yolo_setup.sh
+    cd $HOME/rendezvous
+    chmod +x ./scripts/yolo_setup.sh
+    ./scripts/yolo_setup.sh
 
 ### V4l2loopback
 

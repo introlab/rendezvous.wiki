@@ -1,0 +1,87 @@
+## Introduction
+This wiki page explains how to configure the host computer so it can compile the Steno application that will later run on the Jetson TX2. In other words, here's how to setup the cross-compiling environnement on the host computer.
+
+## Prerequisits
+
+To make the building environnement easier to use and understand, it's suggested to create a working directory in the home folder of host computer.
+
+       mkdir $HOME/path_to_working_directory
+
+> NOTE - For the rest of the procedure, it will be assume that the working directory is *$HOME/tx2*
+
+## Procedure
+
+### Target Root File System
+
+Some parts of the target rootfs are required on the host computer.
+
+1. Make a directory that will act as the target rootfs
+
+       mkdir $HOME/tx2/rootfs
+
+2. Copy required folders from target to host computer rootfs folder. 
+
+       rsync -avz -e ssh nvidia@target_ip:/lib/aarch64-linux-gnu --relative $HOME/tx2/rootfs
+       rsync -avz -e ssh nvidia@target_ip:/usr/include --relative $HOME/tx2/rootfs
+       rsync -avz -e ssh nvidia@target_ip:/usr/lib --relative $HOME/tx2/rootfs
+       rsync -avz -e ssh nvidia@target_ip:/usr/local/cuda-10.0/include/ --relative $HOME/tx2/rootfs
+       rsync -avz -e ssh nvidia@target_ip:/usr/local/cuda-10.0/lib64/ --relative $HOME/tx2/rootfs
+
+
+3. Fix symbolic links rootfs by executing this [script](https://github.com/alpqr/fixsymlinks_tx1) on the rootfs folder.
+
+       git clone https://github.com/alpqr/fixsymlinks_tx1 $HOME/tx2/fixsymlinks
+       chmod +x $HOME/tx2/fixsymlinks/fixsymlinks.sh
+       $HOME/tx2/fixsymlinks/fixsymlinks.sh $HOME/tx2/rootfs
+
+### Toolchain
+
+The linaro toolchain version 7.4.1 will be used fro compilation purpose.
+
+1. Download linaro toolchain
+
+       wget -P $HOME/tx2/ "https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/gcc-linaro-7.4.1-2019.02-x86_64_aarch64-linux-gnu.tar.xz"
+
+2. Unpack the archive
+
+       tar -xvf $HOME/tx2/gcc-linaro-7.4.1-2019.02-x86_64_aarch64-linux-gnu.tar.xz -C $HOME/tx2/
+
+### Qt 
+The Qt 5.12.6 library needs to be compiled for the target architecture.
+
+1. Download qt-everywhere
+
+       wget -P /tmp "https://download.qt.io/archive/qt/5.12/5.12.6/single/qt-everywhere-src-5.12.6.tar.xz" 
+
+2. Unpack the archive
+
+       tar -xvf /tmp/qt-everywhere-src-5.12.6.tar.xz -C /tmp
+
+3. Comment out the line 29, in file **$HOME/tx2/qt-everywhere-src-5.12.6/qtbase/mkspecs/devices/linux-jetson-tx1-g++/qmake.conf**
+
+       sed -i '29 s/^/#/' /tmp/qt-everywhere-src-5.12.6/qtbase/mkspecs/devices/linux-jetson-tx1-g++/qmake.conf
+
+4. Go to qt-everywhere folder
+
+       cd  /tmp/qt-everywhere-src-5.12.6
+
+4. Configure the build
+
+       ./configure -shared -c++std c++14 -v \
+       -opensource -release --confirm-license \
+       -device linux-jetson-tx1-g++ \
+       -device-option CROSS_COMPILE=$HOME/tx2/gcc-linaro-7.4.1-2019.02-x86_64_aarch64-linux-gnu/bin/aarch64-linux-gnu- \
+       -sysroot $HOME/tx2/rootfs \
+       -nomake examples -nomake tests \
+       -prefix /usr/local/qt5 \
+       -extprefix $HOME/tx2/qt5 \
+       -hostprefix $HOME/tx2/qt5-host \
+       -skip webview -skip qtwebengine
+
+5. Build and install
+
+       make -j$(nproc)
+       make install
+
+## References
+- Cross compile Qt : http://gaiger-programming.blogspot.com/2019/07/cross-compile-qt-libraries-for-nvidia.html

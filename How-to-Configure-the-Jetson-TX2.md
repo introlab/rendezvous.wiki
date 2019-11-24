@@ -14,7 +14,7 @@ Here are the dependencies to install.
 > SSL : libssl-dev \
 > FFmpeg : ffmpeg \
 > Pulse Audio : libpulse-dev \
-> ODAS : cmake build-essential libfftw3-dev libconfig-dev libasound2-dev \
+> ODAS : cmake build-essential libfftw3-dev libconfig-dev libasound2-dev
 
 ### Git Repository
 Clone the git repository. It contains useful scripts to make target setup easier.

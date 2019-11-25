@@ -60,7 +60,7 @@ The Qt 5.12.6 library needs to be compiled for the target architecture.
 
        tar -xvf /tmp/qt-everywhere-src-5.12.6.tar.xz -C /tmp
 
-3. Comment out the line 29, in file **$HOME/tx2/qt-everywhere-src-5.12.6/qtbase/mkspecs/devices/linux-jetson-tx1-g++/qmake.conf**
+3. Comment out the line 29, in file **/tmp/qt-everywhere-src-5.12.6/qtbase/mkspecs/devices/linux-jetson-tx1-g++/qmake.conf**
 
        sed -i '29 s/^/#/' /tmp/qt-everywhere-src-5.12.6/qtbase/mkspecs/devices/linux-jetson-tx1-g++/qmake.conf
 

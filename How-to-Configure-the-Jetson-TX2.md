@@ -14,7 +14,7 @@ Here are the dependencies to install.
 > SSL : libssl-dev \
 > FFmpeg : ffmpeg \
 > Pulse Audio : libpulse-dev \
-> ODAS : cmake build-essential libfftw3-dev libconfig-dev libasound2-dev
+> ODAS : cmake build-essential libfftw3-dev libconfig-dev libasound2-dev \
 > Qt : '.*libxcb.*' libxrender-dev libxi-dev libfontconfig1-dev libudev-dev libxkbcommon-dev 
 
 ### Git Repository

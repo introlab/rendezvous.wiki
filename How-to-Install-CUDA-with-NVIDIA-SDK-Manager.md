@@ -1,5 +1,5 @@
 ## Introduction
-This wiki page explains how to install CUDA 10.0 on host computer with NVIDIA SDK Manager.
+This wiki page explains how to install CUDA 10.0 on host computer with NVIDIA SDK Manager. Using this installation method assure that the CUDA version on target and host computer are compatible.
 
 ## Procedure
 1. Download [SDX Manager for Jetpack 4.2.2](https://developer.nvidia.com/embedded/jetpack-archive)

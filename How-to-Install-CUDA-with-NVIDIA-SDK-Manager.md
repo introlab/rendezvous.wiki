@@ -16,4 +16,4 @@ This wiki page explains how to install CUDA 10.0 on host computer with NVIDIA SD
 
 6. When the installation is done, press **Finish and exit**
 
-7. To validate that the installation was successful, check that **nvcc** exists in */usr/local/cuda-10.0*.
+7. To validate that the installation was successful, check that **nvcc** exists in */usr/local/cuda-10.0/bin*.

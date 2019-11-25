@@ -64,6 +64,12 @@ The Qt 5.12.6 library needs to be compiled for the target architecture.
 
        sed -i '29 s/^/#/' /tmp/qt-everywhere-src-5.12.6/qtbase/mkspecs/devices/linux-jetson-tx1-g++/qmake.conf
 
+>       QMAKE_INCDIR_POST += \
+>       #    $$[QT_SYSROOT]/usr/include \
+>       $$[QT_SYSROOT]/usr/include/aarch64-linux-gnu
+>      
+>       QMAKE_LIBDIR_POST += \
+
 4. Go to qt-everywhere folder
 
        cd  /tmp/qt-everywhere-src-5.12.6

@@ -12,6 +12,15 @@ To make the building environnement easier to use and understand, it's suggested 
 
 > NOTE - For the rest of the procedure, it will be assume that the working directory is *$HOME/tx2*
 
+Install the prerequisite packages
+
+       sudo apt-get install -y 'libxcb.*' \
+       libx11-xcb-dev libglu1-mesa-dev \
+       libxrender-dev libxi-dev libinput* \
+       mtdev* mesa-utils \
+       mesa-utils-extra libgles2-mesa-dev
+
+
 ## Procedure
 
 ### Target Root File System

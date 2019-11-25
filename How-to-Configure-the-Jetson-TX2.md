@@ -9,13 +9,13 @@ The target must have the NVIDIA Jetpack SDK installed. See [wiki](https://github
 ### Depedencies
 Here are the dependencies to install.
 
-    sudo apt-get install libssl-dev ffmpeg libpulse-dev libfftw3-dev cmake build-essential libconfig-dev libasound2-dev '.*libxcb.*' libxrender-dev libxi-dev libfontconfig1-dev libudev-dev libxkbcommon-dev 
+    sudo apt-get install libssl-dev ffmpeg libpulse-dev libfftw3-dev cmake build-essential libconfig-dev libasound2-dev '.*libxcb.*' libxrender-dev libxi-dev libfontconfig1-dev libudev-dev libxkbcommon-dev libxkbcommon-x11-dev
 
 > SSL : libssl-dev \
 > FFmpeg : ffmpeg \
 > Pulse Audio : libpulse-dev \
 > ODAS : cmake build-essential libfftw3-dev libconfig-dev libasound2-dev \
-> Qt : '.*libxcb.*' libxrender-dev libxi-dev libfontconfig1-dev libudev-dev libxkbcommon-dev 
+> Qt : '.*libxcb.*' libxrender-dev libxi-dev libfontconfig1-dev libudev-dev libxkbcommon-dev libxkbcommon-x11-dev
 
 ### Git Repository
 Clone the git repository. It contains useful scripts to make target setup easier.

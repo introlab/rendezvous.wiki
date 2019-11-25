@@ -8,8 +8,8 @@ This wiki page explains how to setup the development environment in order to cro
 4. Cross-compile the Steno application on the host computer for the target with QtCreator. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-with-QtCreator).
 
 ## Host Computer Only Procedure
-1. Install CUDA on the host computer. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Install-CUDA-with-NVIDIA-SDK-Manager)
+1. Install CUDA on the host computer. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Install-CUDA-with-NVIDIA-SDK-Manager) page.
 2. Cross-compile the Qt library on the host computer for the target. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-Qt-Library) page.
-3. Cross-compile the Steno application on the host computer for the target with QtCreator. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-with-QtCreator).
+3. Cross-compile the Steno application on the host computer for the target with QtCreator. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-with-QtCreator) page.
 
 ## References

@@ -1,6 +1,6 @@
 ![LOGO](https://github.com/introlab/rendezvous/blob/master/screenshots/logo.svg)  
 * **Steno**
-  * [Development Environment](https://github.com/introlab/rendezvous/wiki/Development-Environments)
+  * [Development Environments](https://github.com/introlab/rendezvous/wiki/Development-Environments)
     * **Cross-Compiling**
       * [Target and Host Computer](https://github.com/introlab/rendezvous/wiki/Development-Environments#target-and-host-computer)
       * [Host Computer](https://github.com/introlab/rendezvous/wiki/Development-Environments#host-computer-only-target-is-already-configured)

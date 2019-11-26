@@ -41,7 +41,7 @@ This wiki page explains how to install NVIDIA Jetpack 4.2.2 SDK for Jetson TX2 w
 
 **On the host :**
 
-14. In the **Install SDX compinents on your Jetson TX2** screen, make sure **IP Address**, **Username** and **Password** are valid, then select **Install**
+14. In the **Install SDX components on your Jetson TX2** screen, make sure **IP Address**, **Username** and **Password** are valid, then select **Install**
 ![](https://github.com/introlab/rendezvous/blob/master/screenshots/sdk_manager_5.png)
 
 15. Wait for installation to complete, then select **Finish and exit**

@@ -71,4 +71,4 @@ Launch the setup script
 > NOTE - To remove a v4l2loopback device : *sudo rmmod v4l2loopback*
 
 ## What's next?
-The next step is to [Cross-Compile the Qt Library](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-Qt-Library)
+The next step is to [Cross-Compile the Qt Library](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-Qt-Library).

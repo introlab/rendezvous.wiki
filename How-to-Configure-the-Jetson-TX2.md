@@ -60,11 +60,7 @@ Launch the setup script
        cd $HOME/rendezvous
        sudo ./scripts/v4l2_loopback_setup.sh
 
-2. Automate v4l2loopback device creation at boot
-
-       sudo ./scripts/StenoCam/automation.sh
-
-3. Reboot and make sure the service is running afterwards
+2. Reboot and make sure the service is running afterwards
 
        service stenocam status
 

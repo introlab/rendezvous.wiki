@@ -1,7 +1,7 @@
 ![LOGO](https://github.com/introlab/rendezvous/blob/master/screenshots/logo.svg)  
 * [Home](https://github.com/introlab/rendezvous/wiki)
 * **Steno**
-  * [Development Environment](https://github.com/introlab/rendezvous/wiki/Development-Environment)
+  * [Development Environment](https://github.com/introlab/rendezvous/wiki/Development-Environments)
 * **Tools**
   * [Remote Desktop](https://github.com/introlab/rendezvous/wiki/How-to-Remote-Desktop-Target)
 * **Jitsi Meet**

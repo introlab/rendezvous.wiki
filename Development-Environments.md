@@ -20,7 +20,7 @@ This section explains how to setup the cross-compiling environment on the host c
 
 1. [Install CUDA on the host computer](https://github.com/introlab/rendezvous/wiki/How-to-Install-CUDA-with-NVIDIA-SDK-Manager)
 2. [Cross-compile the Qt library on the host computer for the target](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-Qt-Library)
-3. [Cross-compile the Steno application on the host computer for the target with QtCreator](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-Steno-Application-with-QtCreator
+3. [Cross-compile the Steno application on the host computer for the target with QtCreator](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-Steno-Application-with-QtCreator)
 
 ### Build and Run
 

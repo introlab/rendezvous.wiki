@@ -52,11 +52,11 @@ The linaro toolchain version 7.4.1 will be used fro compilation purpose.
 
 1. Download linaro toolchain
 
-       wget -P $HOME/tx2/ "https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/gcc-linaro-7.4.1-2019.02-x86_64_aarch64-linux-gnu.tar.xz"
+       wget -P /tmp "https://releases.linaro.org/components/toolchain/binaries/latest-7/aarch64-linux-gnu/gcc-linaro-7.4.1-2019.02-x86_64_aarch64-linux-gnu.tar.xz"
 
 2. Unpack the archive
 
-       tar -xvf $HOME/tx2/gcc-linaro-7.4.1-2019.02-x86_64_aarch64-linux-gnu.tar.xz -C $HOME/tx2/
+       tar -xvf /tmp/gcc-linaro-7.4.1-2019.02-x86_64_aarch64-linux-gnu.tar.xz -C $HOME/tx2/
 
 ### Qt 
 The Qt 5.12.6 library needs to be compiled for the target architecture.

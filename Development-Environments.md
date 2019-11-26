@@ -7,7 +7,9 @@ If you are starting from zero see section [Cross-Compiling Target and Host Compu
 
 ## Procedures
 
-### Cross-Compiling Target and Host Computer
+### Cross-Compiling
+
+#### Target and Host Computer
 This section explains how to setup the cross-compiling environment on the target and the host computer. If you are starting from scratch, this is it!
 
 1. [Install NVIDIA JetPack SDK on the target](https://github.com/introlab/rendezvous/wiki/How-to-Install-NVIDIA-JetPack-SDK-on-Target)
@@ -15,17 +17,19 @@ This section explains how to setup the cross-compiling environment on the target
 3. [Cross-compile the Qt library on the host computer for the target](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-Qt-Library)
 4. [Cross-compile the Steno application on the host computer for the target with QtCreator](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-with-QtCreator)
 
-### Cross-Compiling Host Computer Only
+#### Cross-Compiling Host Computer Only
 This section explains how to setup the cross-compiling environment on the host computer only. This section required a configured target. If it's not the case see section [Cross-Compiling Target and Host Computer](https://github.com/introlab/rendezvous/wiki/Development-Environment/#cross-compiling-target-and-host-computer).
 
 1. [Install CUDA on the host computer](https://github.com/introlab/rendezvous/wiki/How-to-Install-CUDA-with-NVIDIA-SDK-Manager)
 2. [Cross-compile the Qt library on the host computer for the target](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-Qt-Library)
 3. [Cross-compile the Steno application on the host computer for the target with QtCreator](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-with-QtCreator)
 
-### Build and Run on Target Only
+### Build and Run
+
+#### On Target
 This [wiki](https://github.com/introlab/rendezvous/wiki/Build-and-Run-on-Target) page explains how to build and run directly on the target.
 
-### Build and Run on Host Computer Only
+#### On Host Computer
 This [wiki](https://github.com/introlab/rendezvous/wiki/Build-and-Run-on-Host-Computer) page explains how to build and run directly on the host computer.
 
 ## References

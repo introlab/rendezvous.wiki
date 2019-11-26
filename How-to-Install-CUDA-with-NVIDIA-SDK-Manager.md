@@ -13,7 +13,7 @@ This wiki page explains how to install CUDA 10.0 on host computer with NVIDIA SD
 ![](https://github.com/introlab/rendezvous/blob/master/screenshots/sdk_manager_2.png)
 
 5. Make sure that **Jetson OS** and **Jetson SDK Components** are NOT selected, accept the terms and conditions and press **Continue**
-![](https://github.com/introlab/rendezvous/blob/master/screenshots/sdk_manager_8.png)
+![](https://github.com/introlab/rendezvous/blob/master/screenshots/sdk_manager_7.png)
 
 6. When the installation is done, press **Finish and exit**
 

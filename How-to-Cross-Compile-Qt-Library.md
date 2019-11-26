@@ -101,6 +101,11 @@ The Qt 5.12.6 library needs to be compiled for the target architecture.
        make -j$(nproc)
        make install
 
+### Qt Library on the Target
+Look in the folder */usr/local/qt5/* on the target. If it's EMPTY proceed with the following command else skip this step. The command will install the compiled Qt library on the target.  
+
+       scp -r $HOME/tx2/qt5 nvidia@target_ip:/usr/local
+
 ## What's next?
 The next step is to [Cross-Compile the Steno Application with QtCreator](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-Steno-Application-with-QtCreator).
 

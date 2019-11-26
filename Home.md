@@ -6,7 +6,7 @@
       * [Host Computer](https://github.com/introlab/rendezvous/wiki/Development-Environments#host-computer-only-target-is-already-configured)
     * **Build and Run**
       * [On Target](https://github.com/introlab/rendezvous/wiki/Development-Environments#on-target)
-      * [On Host](https://github.com/introlab/rendezvous/wiki/Development-Environments#on-host-computer)
+      * [On Host Computer](https://github.com/introlab/rendezvous/wiki/Development-Environments#on-host-computer)
 * **Tools**
   * [Remote Desktop](https://github.com/introlab/rendezvous/wiki/How-to-Remote-Desktop-Target)
 * **Jitsi Meet**

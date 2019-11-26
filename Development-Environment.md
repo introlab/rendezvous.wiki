@@ -23,5 +23,7 @@ This section explains how to setup the cross-compiling environment on the host c
 3. Cross-compile the Steno application on the host computer for the target with QtCreator. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-with-QtCreator) page.
 
 ### Build and Run on Target Only
-This section explains how to build and run directly on the target. See [wiki](https://github.com/introlab/rendezvous/wiki/Build-and-Run-on-Target) page.
+This [wiki](https://github.com/introlab/rendezvous/wiki/Build-and-Run-on-Target) page explains how to build and run directly on the target.
+
+
 ## References

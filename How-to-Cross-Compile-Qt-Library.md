@@ -101,5 +101,8 @@ The Qt 5.12.6 library needs to be compiled for the target architecture.
        make -j$(nproc)
        make install
 
+## What's next?
+The next step is to [Cross-Compile the Steno Application with QtCreator](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-with-QtCreator).
+
 ## References
 - Cross compile Qt : http://gaiger-programming.blogspot.com/2019/07/cross-compile-qt-libraries-for-nvidia.html

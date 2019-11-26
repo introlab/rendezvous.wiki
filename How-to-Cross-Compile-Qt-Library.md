@@ -83,7 +83,7 @@ The Qt 5.12.6 library needs to be compiled for the target architecture.
 
        cd  /tmp/qt-everywhere-src-5.12.6
 
-4. Configure the build
+5. Configure the build
 
        ./configure -shared -c++std c++14 -v \
        -opensource -release --confirm-license \
@@ -96,7 +96,7 @@ The Qt 5.12.6 library needs to be compiled for the target architecture.
        -hostprefix $HOME/tx2/qt5 \
        -skip qt3d -skip qtactiveqt -skip qtandroidextras -skip qtcanvas3d -skip qtcharts -skip qtconnectivity -skip qtdatavis3d -skip qtdeclarative -skip qtdoc -skip qtgamepad -skip qtgraphicaleffects -skip qtlocation -skip qtmacextras -skip qtnetworkauth -skip qtpurchasing -skip qtquickcontrols -skip qtquickcontrols2 -skip qtremoteobjects -skip qtscript -skip qtscxml -skip qtsensors -skip qtserialbus -skip qtserialport -skip qtspeech -skip qttools -skip qttranslations -skip qtvirtualkeyboard -skip qtwayland -skip qtwebchannel -skip qtwebsockets -skip qtwebview -skip qtwinextras -skip qtx11extras -skip qtxmlpatterns -skip qtwebengine
 
-5. Build and install
+6. Build and install
 
        make -j$(nproc)
        make install

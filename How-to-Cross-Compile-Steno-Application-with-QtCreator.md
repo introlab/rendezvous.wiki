@@ -84,9 +84,6 @@ The host computer must have cross-compiled Qt. See [wiki](https://github.com/int
 
 21. In **Projects**, make sure **Shadow build** is disable
 
-22. In *steno.pro* uncomment line 6 to compile for the target
-> target = jetson_tx2
+22. To build right click on the root folder and select **Rebuild**
 
-23. To build right click on the root folder and select **Rebuild**
-
-24. To deploy on the target right click on the root folder and select  **Deploy** 
+23. To deploy on the target right click on the root folder and select  **Deploy** 

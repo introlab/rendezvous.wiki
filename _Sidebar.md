@@ -2,6 +2,8 @@
 * [Home](https://github.com/introlab/rendezvous/wiki)
 * **Steno**
   * [Development Environment](https://github.com/introlab/rendezvous/wiki/Development-Environment)
+* **Tools**
+  * [Remote Desktop](https://github.com/introlab/rendezvous/wiki/How-to-Remote-Desktop-the-Jetson-TX2)
 * **Jitsi Meet**
   * [Development Environment](https://github.com/introlab/rendezvous/wiki/Jitsi-Meet-Development-Environment)
   * [Production Environment](https://github.com/introlab/rendezvous/wiki/Jitsi-Meet-Production-Environment)

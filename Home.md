@@ -3,7 +3,7 @@
   * [Development Environment](https://github.com/introlab/rendezvous/wiki/Development-Environments)
     * **Cross-Compiling**
       * [Target and Host Computer](https://github.com/introlab/rendezvous/wiki/Development-Environments#cross-compiling-target-and-host-computer)
-      * [Host Computer Only](https://github.com/introlab/rendezvous/wiki/Development-Environment#cross-compiling-host-computer-only)
+      * [Host Computer Only](https://github.com/introlab/rendezvous/wiki/Development-Environments#cross-compiling-host-computer-only)
     * **Build and Run**
       * [Target Only](https://github.com/introlab/rendezvous/wiki/Development-Environment#build-and-run-on-target-only)
       * [Host Only](https://github.com/introlab/rendezvous/wiki/Development-Environment#build-and-run-on-host-computer-only)

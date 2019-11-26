@@ -9,7 +9,7 @@ If you are starting from zero see section [Cross-Compiling Target and Host Compu
 
 ### Cross-Compiling
 
-#### Target and Host Computer
+#### Target and Host Computer Full Configuration
 This section explains how to setup the cross-compiling environment on the target and the host computer. If you are starting from scratch, this is it!
 
 1. [Install NVIDIA JetPack SDK on the target](https://github.com/introlab/rendezvous/wiki/How-to-Install-NVIDIA-JetPack-SDK-on-Target)

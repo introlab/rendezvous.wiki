@@ -1,109 +1,97 @@
-## Prerequisites
+## Introduction
+This wiki page explains how to build and run the Steno application direcly on the host computer.
 
-- Ubuntu 18.04.3 LTS (Bionic Beaver)
-- Secure boot is disabled (You can disable secure boot in the system BIOS)
+## Procedure
 
-## 1 - Update Ubuntu
+### Secure Boot
 
-Make sure ubuntu is up to date
+You can disable secure boot in the system BIOS)
 
-    sudo apt-get update
-    sudo apt-get upgrade
-    sudo apt autoremove
+### Depedencies
+Here are the dependencies to install.
 
-## 2 - Qt 5.12.5
+    sudo apt-get install libssl-dev ffmpeg libpulse-dev libfftw3-dev cmake build-essential libconfig-dev libasound2-dev libgl1-mesa-dev
 
-    sudo apt install libgl1-mesa-dev
+> SSL : libssl-dev \
+> FFmpeg : ffmpeg \
+> Pulse Audio : libpulse-dev \
+> ODAS : cmake build-essential libfftw3-dev libconfig-dev libasound2-dev \
+> Qt : libgl1-mesa-dev
 
-Download the latest version of qt online installer : https://download.qt.io/archive/online_installers/3.1/
+### Qt
 
-Make the installer runnable
-
-    chmod +x ./qt-unified-linux-x64-3.1.1-online.run
-
-Run the installer
-
-    ./qt-unified-linux-x64-3.1.1-online.run
-
-Select `Qt 5.12.5` then start the installation
+1. Download the latest version of qt online installer : https://download.qt.io/archive/online_installers/3.1/
 
 
-## 3 - Get the repository
+2. Make the installer runnable
 
-    git clone https://github.com/introlab/rendezvous.git
+       chmod +x ./qt-unified-linux-x64-3.1.1-online.run
 
-## 4 - Dependencies
-IMPORTANT : Make sure you are at the root of the repository for whole section
+3. Run the installer
 
-### CMake and GCC
+       ./qt-unified-linux-x64-3.1.1-online.run
 
-    sudo apt-get install cmake build-essential
+4. Select QtCreator and Qt 5.12.6 then start the installation
 
-### FFmpeg and Pulse Audio
+### Git Repository
+Clone the git repository. It contains useful scripts to make target setup easier.
 
-    sudo apt-get install ffmpeg libpulse-dev
+    git clone https://github.com/introlab/rendezvous.git $HOME/rendezvous
+
+> NOTE - For the rest of the procedure, it will be assume that the git repository location is *$HOME/rendezvous*
 
 ### ODAS
 
-    sudo apt-get install libfftw3-dev libconfig-dev libasound2-dev
-    chmod +x scripts/odas_setup.sh
+Launch the setup script
+
+    cd $HOME/rendezvous
     ./scripts/odas_setup.sh
 
 ### Yolov3
 
-    chmod +x scripts/yolo_setup.sh
+Launch the setup script
+
+    cd $HOME/rendezvous
     ./scripts/yolo_setup.sh
 
 ### V4l2loopback
 
-Make sure secure boot is disabled. You can disable secure boot in the system BIOS.
+1. Launch the setup script
 
-    sudo apt-get install v4l2loopback-dkms
+       cd $HOME/rendezvous
+       sudo ./scripts/v4l2_loopback_setup.sh
 
-Automate v4l2loopback device creation at boot
+2. Reboot and make sure the service is running afterwards
 
-    chmod +x ./scripts/StenoCam/stenocam-creation.sh
-    chmod +x ./scripts/StenoCam/automation.sh
-    sudo ./scripts/StenoCam/automation.sh
+       service stenocam status
 
-To make sure the created service is running, reboot then check status
+> NOTE - To remove a v4l2loopback device : *sudo rmmod v4l2loopback*
+> NOTE - If this part fails, 
 
-    service stenocam status
+### Pulse Audio
 
-> NOTE : If the service is not running, it's probably because secure boot was not disabled
+    cd $HOME/rendezvous
+    sudo ./scripts/StenoMics/automation.sh
 
-> NOTE : To remove a v4l2loopback device
+### Build and Run in QtCreator
 
-    sudo rmmod v4l2loopback
+1. Open QtCreator
 
-## 5 - Build and Run
+2. Open **Options** window via **Tools/Options...** then go to **Kits** options
 
-### Kits
+3. In **Kits** tab make sure the default kit has the following :
 
-From qtcreator, open the `Options` window via `Tools/Options...`
+    - Compiler C : GCC(C, x86 64bit in /usr/bin)
+    - Compiler C++ : GCC(C++, x86 64bit in /usr/bin)
+    - Debugger : System GDC at /usr/bin/gdb
+    - Qt version : Qt 5.12.6 GCC 64bit
 
-In `Kits`, make sure the default kit has the following :
+4. Open *$HOME/rendezvous/steno/steno.pro* project file.
 
-- Compiler C : GCC(C, x86 64bit in /usr/bin)
-- Compiler C++ : GCC(C++, x86 64bit in /usr/bin)
-- Debugger : System GDC at /usr/bin/gdb
-- Qt version : Qt 5.12.5 GCC 64bit
+11. In the **Configure Project** window select default kit and press **Configure Project**
 
-### Project Configuration
+12. In **Projects** make sure **Shadow build** is disable and that **build configuration** is **Release**
 
-Open `steno.pro` project via `File/Open File or Project...` (You can find the `steno.pro` file in the `steno` folder). Make sure something like `Desktop Qt 5.12.5 GCC 64 bit` is selected, then click `Configure Project`.
+13. To build right click on the root folder and select **Rebuild**
 
-### Shadow Build
-
-Go to `Projects`, and make sure to uncheck `Shadow build` for every build configuration (`Debug`, `Release` and `Profile`).
-
-### Compile
-Launch `Run qmake`, then `Build` and finally `Run`.
-
-> NOTE : You can find the command that qtcreator launchs to build and run from `Projects/Build Steps`
-
-## 6 - Notes
-
-### Speech-to-text transcription feature
-
-To use this feature with the deployed API, ask a dev for a client certificate. Or run your own instance locally.
+14. To run left click on the green play button

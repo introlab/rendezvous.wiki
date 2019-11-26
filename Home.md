@@ -2,7 +2,7 @@
 * **Steno**
   * [Development Environments](https://github.com/introlab/rendezvous/wiki/Development-Environments)
     * **Cross-Compiling**
-      * [Target and Host Computer](https://github.com/introlab/rendezvous/wiki/Development-Environments#target-and-host-computer)
+      * [Target and Host Computer](https://github.com/introlab/rendezvous/wiki/Development-Environments#target-and-host-computer-full-configuration)
       * [Host Computer](https://github.com/introlab/rendezvous/wiki/Development-Environments#host-computer-only-target-is-already-configured)
     * **Build and Run**
       * [On Target](https://github.com/introlab/rendezvous/wiki/Development-Environments#on-target)

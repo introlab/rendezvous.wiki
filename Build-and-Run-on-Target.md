@@ -15,7 +15,7 @@ Here are the dependencies to install.
 > FFmpeg : ffmpeg \
 > Pulse Audio : libpulse-dev \
 > ODAS : cmake build-essential libfftw3-dev libconfig-dev libasound2-dev \
-> Qt : '.*libxcb.*' libxrender-dev libxi-dev libfontconfig1-dev libudev-dev libxkbcommon-dev libxkbcommon-x11-dev libx11-xcb-dev libglu1-mesa-dev libinput* mtdev* mesa-utils mesa-utils-extra libgles2-mesa-dev
+> Qt : qtcreator '.*libxcb.*' libxrender-dev libxi-dev libfontconfig1-dev libudev-dev libxkbcommon-dev libxkbcommon-x11-dev libx11-xcb-dev libglu1-mesa-dev libinput* mtdev* mesa-utils mesa-utils-extra libgles2-mesa-dev
 
 ### Git Repository
 Clone the git repository.
@@ -71,7 +71,7 @@ Launch the setup script
     cd $HOME/rendezvous
     sudo ./scripts/StenoMics/automation.sh
 
-### Qt
+### Qt Library
 1. Prepare the directory that will contain the Qt library.
 
        sudo mkdir /usr/local/qt5
@@ -102,5 +102,32 @@ Launch the setup script
        make -j$(nproc)
        make install
 
-## What's next?
-The next step is to [Cross-Compile the Qt Library](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-Qt-Library).
+### Build and Run in QtCreator
+
+1. Open QtCreator
+
+2. Open **Options** window via **Tools/Options...** then go to **Kits** options
+
+3. In **Qt Versions** tab press **Add...** and find qmake executable from Qt library compilation
+
+4. In **Compilers** tab press **Add/GCC/C** and find GCC compiler in */usr/bin/*
+
+5. In **Compilers** tab press **Add/GCC/C++** and find G++ compiler in */usr/bin/*
+
+6. In **Debuggers** tab press **Add** and set **Path** to GDB debugger in */usr/bin/*
+
+7. Press **Apply** to save changes
+
+8. In **Kits** tab press **Add** to create a new kit. Make sure to specify **C/C++ Compiler**, **Debugger** and **Qt version**.
+
+9. Select **Apply** to save changes then **Ok**
+
+10. Open *$HOME/rendezvous/steno/steno.pro* project file.
+
+11. In the **Configure Project** window select newly created kit and press **Configure Project**
+
+12. In **Projects** make sure **Shadow build** is disable and that **build configuration** is **Release**
+
+13. To build right click on the root folder and select **Rebuild**
+
+14. To run left click on the green play button.

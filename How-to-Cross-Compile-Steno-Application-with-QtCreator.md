@@ -17,7 +17,7 @@ The host computer must have cross-compiled Qt. See [wiki](https://github.com/int
 2. Open QtCreator
 ![](https://github.com/introlab/rendezvous/blob/master/screenshots/qt_1.png)
 
-3. Open **Options** window via **Tools/Options...** then Go to **Kits** Options
+3. Open **Options** window via **Tools/Options...** then go to **Kits** options
 
 ![](https://github.com/introlab/rendezvous/blob/master/screenshots/qt_2.png)
 
@@ -70,23 +70,23 @@ The host computer must have cross-compiled Qt. See [wiki](https://github.com/int
 
 16. Go to **Kits** Options and select **Kits** tab
 
-18. Press **Add** to create a new kit for the target. The configuration of the kit should look like this.
+17. Press **Add** to create a new kit for the target. The configuration of the kit should look like this.
 
 ![](https://github.com/introlab/rendezvous/blob/master/screenshots/qt_14.png)
 
-19. Select **Apply** to save changes then **Ok**
+18. Select **Apply** to save changes then **Ok**
 
-20. Open *steno.pro* project file
+19. Open *steno.pro* project file
 
-21. In the **Configure Project** select target kit and press **Configure Project**
+20. In the **Configure Project** select target kit and press **Configure Project**
 
 ![](https://github.com/introlab/rendezvous/blob/master/screenshots/qt-15.png)
 
-22. In **Projects**, make sure **Shadow build** is disable
+21. In **Projects**, make sure **Shadow build** is disable
 
-23. In *steno.pro* uncomment line 6 to compile for the target
+22. In *steno.pro* uncomment line 6 to compile for the target
 > target = jetson_tx2
 
-24. To build right click on the root folder and select **Rebuild**
+23. To build right click on the root folder and select **Rebuild**
 
-25. To deploy on the target right click on the root folder and select  **Deploy** 
+24. To deploy on the target right click on the root folder and select  **Deploy** 

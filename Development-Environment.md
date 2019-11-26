@@ -3,7 +3,7 @@ This wiki page explains how to setup the development environment in order to cro
 
 ## Procedure
 
-### Traget and Host Computer
+### Target and Host Computer
 
 1. Install NVIDIA Jetpack SDK on the target. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Install-NVIDIA-JetPack-SDK-on-the-Jetson-TX2) page.
 2. Configure the target. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Configure-the-Jetson-TX2) page.

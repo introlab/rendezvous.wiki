@@ -17,6 +17,12 @@ Here are the dependencies to install.
 > ODAS : cmake build-essential libfftw3-dev libconfig-dev libasound2-dev \
 > Qt : '.*libxcb.*' libxrender-dev libxi-dev libfontconfig1-dev libudev-dev libxkbcommon-dev libxkbcommon-x11-dev
 
+### Qt
+Prepare the directory that will contain the Qt Library.
+
+    sudo mkdir /usr/local/qt5
+    sudo chown nvidia /usr/local/qt5
+
 ### Git Repository
 Clone the git repository. It contains useful scripts to make target setup easier.
 

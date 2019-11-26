@@ -4,7 +4,7 @@ This wiki page explains how to configure the host computer so it can compile the
 ## Prerequisits
 The target must have the NVIDIA Jetpack SDK installed. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Install-NVIDIA-JetPack-SDK-on-Target) page.
 
-The target must be configured. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Configure-the-Jetson-TX2) page.
+The target must be configured. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Configure-the-Target) page.
 
 To make the building environnement easier to use and understand, it's suggested to create a working directory in the home folder of host computer.
 

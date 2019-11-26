@@ -2,9 +2,9 @@
 This wiki page explains how to cross-compile the Steno app on host computer for target with QtCreator.
 
 ## Prerequisits
-The target must have the NVIDIA Jetpack SDK installed. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Install-NVIDIA-JetPack-SDK-on-the-Jetson-TX2) page.
+The target must have the NVIDIA Jetpack SDK installed. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Install-NVIDIA-JetPack-SDK-on-Target) page.
 
-The target must be configured. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Configure-the-Jetson-TX2) page.
+The target must be configured. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Configure-the-Target) page.
 
 The host computer must have cross-compiled Qt. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-Qt-Library) page.
 

@@ -2,7 +2,7 @@
 This wiki page explains what needs to be setup on the target in order to run the Steno application.
 
 ## Prerequisites
-The target must have the NVIDIA Jetpack SDK installed. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Install-NVIDIA-JetPack-SDK-on-the-Jetson-TX2) page.
+The target must have the NVIDIA Jetpack SDK installed. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Install-NVIDIA-JetPack-SDK-on-Target) page.
 
 ## Procedure
 

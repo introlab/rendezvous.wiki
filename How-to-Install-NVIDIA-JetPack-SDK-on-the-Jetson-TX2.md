@@ -47,10 +47,10 @@ This wiki page explains how to install NVIDIA Jetpack 4.2.2 SDK for Jetson TX2 w
 15. Wait for installation to complete, then select **Finish and exit**
 ![](https://github.com/introlab/rendezvous/blob/master/screenshots/sdk_manager_6.png)
 
-16. Jetson OS and Jetpack components are now installed, and the target is ready for usage.
+16. Jetson OS and Jetpack components are now installed, and the target is ready for usage
 
 ## What's next?
-The next step is to [Configure the Target](https://github.com/introlab/rendezvous/wiki/How-to-Configure-the-Jetson-TX2)
+The next step is to [Configure the Target](https://github.com/introlab/rendezvous/wiki/How-to-Configure-the-Jetson-TX2).
 
 ## References 
 - Jetpack : https://developer.nvidia.com/embedded/jetpack

@@ -23,9 +23,5 @@ This section explains how to setup the cross-compiling environment on the host c
 3. Cross-compile the Steno application on the host computer for the target with QtCreator. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-with-QtCreator) page.
 
 ### Build and Run on Target Only
-This section explains how to build and run directly on the target.
-
-1. Install NVIDIA Jetpack SDK on the target. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Install-NVIDIA-JetPack-SDK-on-the-Jetson-TX2) page.
-2. Configure the target. See [wiki](https://github.com/introlab/rendezvous/wiki/How-to-Configure-the-Jetson-TX2) page.
-
+This section explains how to build and run directly on the target. See [wiki](https://github.com/introlab/rendezvous/wiki/Build-and-Run-on-Target) page.
 ## References

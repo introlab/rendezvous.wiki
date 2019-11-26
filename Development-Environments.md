@@ -17,7 +17,7 @@ This section explains how to setup the cross-compiling environment on the target
 3. [Cross-compile the Qt library on the host computer for the target](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-Qt-Library)
 4. [Cross-compile the Steno application on the host computer for the target with QtCreator](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-with-QtCreator)
 
-#### Cross-Compiling Host Computer Only
+#### Host Computer Only (Target is already Configured)
 This section explains how to setup the cross-compiling environment on the host computer only. This section required a configured target. If it's not the case see section [Cross-Compiling Target and Host Computer](https://github.com/introlab/rendezvous/wiki/Development-Environment/#cross-compiling-target-and-host-computer).
 
 1. [Install CUDA on the host computer](https://github.com/introlab/rendezvous/wiki/How-to-Install-CUDA-with-NVIDIA-SDK-Manager)

@@ -130,4 +130,4 @@ Launch the setup script
 
 13. To build right click on the root folder and select **Rebuild**
 
-14. To run left click on the green play button.
+14. To run left click on the green play button

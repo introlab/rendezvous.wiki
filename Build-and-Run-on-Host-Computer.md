@@ -92,6 +92,9 @@ Launch the setup script
 
 12. In **Projects** make sure **Shadow build** is disable and that **build configuration** is **Release**
 
-13. To build right click on the root folder and select **Rebuild**
+13. Open *steno.pro* file in the editor and command line 6
+    > target = #jetson_tx2
 
-14. To run left click on the green play button
+14. To build right click on the root folder and select **Rebuild**
+
+15. To run left click on the green play button

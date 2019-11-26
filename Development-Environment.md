@@ -11,7 +11,7 @@ If you are starting from zero see section [Target and Host Computer](https://git
 This section explains how to setup the cross-compiling environment on the target and the host computer. If you are starting from scratch, this is it!
 
 1. [Install NVIDIA JetPack SDK on the target](https://github.com/introlab/rendezvous/wiki/How-to-Install-NVIDIA-JetPack-SDK-on-the-Jetson-TX2)
-2. [Configure the target](https://github.com/introlab/rendezvous/wiki/How-to-Configure-the-Jetson-TX2)
+2. [Configure the target](https://github.com/introlab/rendezvous/wiki/How-to-Configure-the-Target)
 3. [Cross-compile the Qt library on the host computer for the target](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-Qt-Library)
 4. [Cross-compile the Steno application on the host computer for the target with QtCreator](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-with-QtCreator)
 

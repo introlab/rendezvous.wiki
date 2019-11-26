@@ -22,4 +22,4 @@ The top of the assembly hold [16 microphones](https://github.com/introlab/xSound
 
 
 ### Supports
-The supports are made to be fix on the top of the soundcard and support the [NVIDIA Jetson TX2](https://elinux.org/Jetson_TX2). 
+The supports are made to be fix on the top of the [16SoundUsb](https://github.com/introlab/16SoundsUSB) and support the [NVIDIA Jetson TX2](https://elinux.org/Jetson_TX2). 

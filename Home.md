@@ -2,11 +2,11 @@
 * **Steno**
   * [Development Environment](https://github.com/introlab/rendezvous/wiki/Development-Environments)
     * **Cross-Compiling**
-      * [Target and Host Computer](https://github.com/introlab/rendezvous/wiki/Development-Environments#cross-compiling-target-and-host-computer)
-      * [Host Computer Only](https://github.com/introlab/rendezvous/wiki/Development-Environments#cross-compiling-host-computer-only)
+      * [Target and Host Computer](https://github.com/introlab/rendezvous/wiki/Development-Environments#target-and-host-computer)
+      * [Host Computer](https://github.com/introlab/rendezvous/wiki/Development-Environments#host-computer-only-target-is-already-configured)
     * **Build and Run**
-      * [Target Only](https://github.com/introlab/rendezvous/wiki/Development-Environments#build-and-run-on-target-only)
-      * [Host Only](https://github.com/introlab/rendezvous/wiki/Development-Environments#build-and-run-on-host-computer-only)
+      * [On Target](https://github.com/introlab/rendezvous/wiki/Development-Environments#on-target)
+      * [On Host](https://github.com/introlab/rendezvous/wiki/Development-Environments#on-host-computer)
 * **Tools**
   * [Remote Desktop](https://github.com/introlab/rendezvous/wiki/How-to-Remote-Desktop-Target)
 * **Jitsi Meet**

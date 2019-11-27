@@ -12,6 +12,6 @@
   * [v4l2](https://github.com/introlab/rendezvous/wiki/V4L2)
 * **Speech-to-Text nodejs API**
   * [Installation](https://github.com/introlab/rendezvous/wiki/Speech-to-text-nodejs-API)
-
-
+* **Hardware**
+  * [Case Design](https://github.com/introlab/rendezvous/wiki/Case-Design)
 

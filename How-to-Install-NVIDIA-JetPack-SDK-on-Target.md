@@ -4,11 +4,11 @@ This wiki page explains how to install NVIDIA Jetpack 4.2.2 SDK for Jetson TX2 w
 ## Procedure
 
 **On the host :**
-1. Download [SDX Manager for Jetpack 4.2.2](https://developer.nvidia.com/embedded/jetpack-archive)
+1. Download [SDK Manager for Jetpack 4.2.2](https://developer.nvidia.com/embedded/jetpack-archive)
 
-2. Install the SDX Manager
+2. Install the SDK Manager
 
-3. Open the SDX Manager and login with your NVIDIA account
+3. Open the SDK Manager and login with your NVIDIA account
 ![](https://github.com/introlab/rendezvous/blob/master/screenshots/sdk_manager_1.png)
 
 4. Change **Target Hardware** to **Jetson TX2** then select **Continue**

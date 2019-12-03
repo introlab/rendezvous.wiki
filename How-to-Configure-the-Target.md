@@ -75,7 +75,7 @@ Launch the setup script
 ### Pulse Audio
 
     cd $HOME/rendezvous
-    sudo ./scripts/StenoMics/automation.sh
+    ./scripts/StenoMics/automation.sh
 
 ## What's next?
 The next step is to [Cross-Compile the Qt Library](https://github.com/introlab/rendezvous/wiki/How-to-Cross-Compile-Qt-Library).

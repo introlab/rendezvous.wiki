@@ -67,3 +67,5 @@ To activate the recording feature follow this readme https://github.com/jitsi/ji
 consider_bosh_secure = true;
 ```
 to the /etc/prosody/prosody.cfg.lua
+
+*** You need to install Jibri on a different machine than Jitsi-Meet ***

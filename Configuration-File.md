@@ -29,16 +29,17 @@ The wiki page contains information about Steno application parameters contained 
 | SLEEP_BETWEEN_LAYERS_FORWARD_US | int | Time application will sleep in nanoseconds between each network layers |
 
 ### DEWARPING
+_To understand these parameters see [this](https://github.com/introlab/rendezvous/wiki/Dewarping-algorithm) page_
 
 | Parameter | Type | Description |
 | --- | :---: | --- |
-| IN_RADIUS | int | |
-| OUT_RADIUS | int | |
-| ANGLE_SPAN | int | |
-| TOP_DISTORSION_FACTOR | int | |
-| BOTTOM_DISTORSION_FACTOR | int | |
-| FISH_EYE_ANGLE | int | |
-| DETECTION_DEWARPING_COUNT | int | |
+| IN_RADIUS | int | Radius of inner circle of the donut (in pixels) |
+| OUT_RADIUS | int | Radius of outer circle of the donut (in pixels) |
+| ANGLE_SPAN | int | Angle span of donut slice used to generate detection images (in degrees) |
+| TOP_DISTORSION_FACTOR | int | Change distortion in the top portion of dewarped images |
+| BOTTOM_DISTORSION_FACTOR | int | Change distortion in the bottom portion of dewarped images |
+| FISH_EYE_ANGLE | int | The angle of the fisheye lens as stated by the manufacturer (in degrees) |
+| DETECTION_DEWARPING_COUNT | int | The number of dewarped images used for detection |
 
 ### STREAM
 

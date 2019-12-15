@@ -1,6 +1,7 @@
 ![LOGO](https://github.com/introlab/rendezvous/blob/master/screenshots/logo.svg)  
 * [Home](https://github.com/introlab/rendezvous/wiki)
 * **Steno**
+  * [How to Use](https://github.com/introlab/rendezvous/wiki/How-to-Use-Steno-Application)
   * [Development Environments](https://github.com/introlab/rendezvous/wiki/Development-Environments)
   * [Configuration File](https://github.com/introlab/rendezvous/wiki/Configuration-File)
 * **Tools**

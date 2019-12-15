@@ -17,5 +17,5 @@
 * **Hardware**
   * [Case Design](https://github.com/introlab/rendezvous/wiki/Case-Design)
 * **Additional informations**
-  * [Dewarping algorithm]https://github.com/introlab/rendezvous/wiki/Dewarping-algorithm
+  * [Dewarping algorithm](https://github.com/introlab/rendezvous/wiki/Dewarping-algorithm)
 

@@ -16,4 +16,6 @@
   * [Installation](https://github.com/introlab/rendezvous/wiki/Speech-to-text-nodejs-API)
 * **Hardware**
   * [Case Design](https://github.com/introlab/rendezvous/wiki/Case-Design)
+* **Additional informations**
+  * [Dewarping algorithm]https://github.com/introlab/rendezvous/wiki/Dewarping-algorithm
 

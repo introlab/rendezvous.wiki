@@ -1,5 +1,6 @@
 ![LOGO](https://github.com/introlab/rendezvous/blob/master/screenshots/logo.svg)  
 * **Steno**
+  * [How to Use](https://github.com/introlab/rendezvous/wiki/How-to-Use-Steno-Application)
   * [Development Environments](https://github.com/introlab/rendezvous/wiki/Development-Environments)
     * **Cross-Compiling**
       * [Target and Host Computer Full Configuration](https://github.com/introlab/rendezvous/wiki/Development-Environments#target-and-host-computer-full-configuration)

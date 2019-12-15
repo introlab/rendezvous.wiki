@@ -7,6 +7,8 @@
     * **Build and Run**
       * [On Target](https://github.com/introlab/rendezvous/wiki/Development-Environments#on-target)
       * [On Host Computer](https://github.com/introlab/rendezvous/wiki/Development-Environments#on-host-computer)
+   * [Configuration File](https://github.com/introlab/rendezvous/wiki/Configuration-File)
+
 * **Tools**
   * [Remote Desktop](https://github.com/introlab/rendezvous/wiki/How-to-Remote-Desktop-Target)
 * **Jitsi Meet**

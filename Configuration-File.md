@@ -14,13 +14,13 @@ The wiki page contains information about Steno application parameters contained 
 
 | Parameter | Type | Description |
 | --- | :---: | --- |
-| DEVICE_NAME | string | Audio device name |
+| DEVICE_NAME | string | Audio device name (if using Pulseaudio device) |
 | CHANNELS | int | Channel count|
 | RATE | int | Channels sampling rate |
-| FORMAT_BYTES | int | |
-| IS_LITTLE_ENDIAN | bool | |
-| PACKET_AUDIO_SIZE | int | |
-| PACKET_HEADER_SIZE | int | |
+| FORMAT_BYTES | int | Number of bytes in sample |
+| IS_LITTLE_ENDIAN | bool | Sample format is little endian |
+| PACKET_AUDIO_SIZE | int | Audio data size in bytes inside a packet from ODAS |
+| PACKET_HEADER_SIZE | int | Header data size inside a packet from ODAS |
 
 ### DARKNET
 

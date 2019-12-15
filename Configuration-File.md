@@ -26,7 +26,7 @@ The wiki page contains information about Steno application parameters contained 
 
 | Parameter | Type | Description |
 | --- | :---: | --- |
-| SLEEP_BETWEEN_LAYERS_FORWARD_US | int | |
+| SLEEP_BETWEEN_LAYERS_FORWARD_US | int | Time application will sleep in nanoseconds between each network layers |
 
 ### DEWARPING
 
@@ -44,10 +44,10 @@ The wiki page contains information about Steno application parameters contained 
 
 | Parameter | Type | Description |
 | --- | :---: | --- |
-| ASPECT_RATIO_WIDTH | int | |
-| ASPECT_RATIO_HEIGHT | int | |
-| MIN_ELEVATION | int | |
-| MAX_ELEVATION | int | |
+| ASPECT_RATIO_WIDTH | int | Width of desired output aspect ratio |
+| ASPECT_RATIO_HEIGHT | int | Height of desired output aspect ratio |
+| MIN_ELEVATION | int | Minimum elevation of virtual cameras (frame in final image) in degrees |
+| MAX_ELEVATION | int | Maximum elevation of virtual cameras (frame in final image) in degrees |
 
 ### TRANSCRIPTION
 

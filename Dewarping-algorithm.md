@@ -36,3 +36,9 @@ The steno configuration file allows the user to modify how he dewarps the fishey
 The next configuration parameters are for the dewarping required with the detection.
 * **ANGLE_SPAN** : The angle span of each dewarped image used for the detection
 * **DETECTION_DEWARPING_COUNT** : The number of dewarped images used for detection
+
+# Extra visualisation
+
+The following image is the representation of a donut slice with it's modified donut slice (new donut slice) and the obtained dewarp parameters. This can be useful if trying to understand the code in further details.
+
+![Dewarp parameters](https://github.com/introlab/rendezvous/blob/master/screenshots/in_depth_dewarping.png)

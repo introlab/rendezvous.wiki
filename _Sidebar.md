@@ -2,6 +2,7 @@
 * [Home](https://github.com/introlab/rendezvous/wiki)
 * **Steno**
   * [Development Environments](https://github.com/introlab/rendezvous/wiki/Development-Environments)
+  * [Configuration File](https://github.com/introlab/rendezvous/wiki/Configuration-File)
 * **Tools**
   * [Remote Desktop](https://github.com/introlab/rendezvous/wiki/How-to-Remote-Desktop-Target)
 * **Jitsi Meet**
